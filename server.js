@@ -52,8 +52,11 @@ const {
 
 const PORT = Number(process.env.PORT) || 3080;
 const HOST = process.env.HOST || '0.0.0.0';
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const BRAND_UPLOADS_DIR = path.join(PUBLIC_DIR, 'assets', 'uploads');
+const BRAND_UPLOADS_DIR = IS_VERCEL
+  ? path.join('/tmp', 'vetconsult-data', 'brand-uploads')
+  : path.join(PUBLIC_DIR, 'assets', 'uploads');
 fs.mkdirSync(BRAND_UPLOADS_DIR, { recursive: true });
 
 const MIME_MAP = {
@@ -1178,16 +1181,26 @@ async function handleApi(req, res, urlObj) {
       }
       const filename = `${slot}-${Date.now()}${detected.ext}`;
       fs.writeFileSync(path.join(BRAND_UPLOADS_DIR, filename), file.buffer);
-      const publicUrl = `/assets/uploads/${filename}`;
+      const publicUrl = IS_VERCEL ? `/api/brand-uploads/${filename}` : `/assets/uploads/${filename}`;
       setSetting(slot, publicUrl);
       return sendJson(res, 201, { url: publicUrl, slot });
     }
   }
 
+  if (method === 'GET' && pathname.startsWith('/api/brand-uploads/')) {
+    const filename = path.basename(pathname.replace('/api/brand-uploads/', ''));
+    const filePath = path.join(BRAND_UPLOADS_DIR, filename);
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+      serveStaticFile(res, filePath);
+      return;
+    }
+    return sendJson(res, 404, { error: 'Fichier introuvable.' });
+  }
+
   return sendJson(res, 404, { error: 'Endpoint API introuvable.' });
 }
 
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
   setSecurityHeaders(res);
   try {
     const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -1224,10 +1237,15 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, 500, { error: err.message || 'Erreur interne du serveur.' });
     }
   }
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`\n✅ Cabinet Vétérinaire Teranga Vet démarré sur http://localhost:${PORT}`);
-  console.log(`🔐 Espace administrateur : http://localhost:${PORT}/admin`);
-  console.log(`💳 Mode de paiement : ${getPaymentMode().toUpperCase()}\n`);
-});
+module.exports = handleRequest;
+
+if (require.main === module) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, HOST, () => {
+    console.log(`\n✅ Cabinet Vétérinaire Teranga Vet démarré sur http://localhost:${PORT}`);
+    console.log(`🔐 Espace administrateur : http://localhost:${PORT}/admin`);
+    console.log(`💳 Mode de paiement : ${getPaymentMode().toUpperCase()}\n`);
+  });
+}
