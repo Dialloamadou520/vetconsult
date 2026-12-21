@@ -741,8 +741,8 @@ svg.icon {
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
-  padding: 28px 0 38px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px 0 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .hero::before {
@@ -750,8 +750,8 @@ svg.icon {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(95deg, rgba(4, 24, 15, 0.90) 0%, rgba(5, 32, 20, 0.78) 46%, rgba(5, 32, 20, 0.42) 78%, rgba(5, 32, 20, 0.30) 100%),
-    linear-gradient(180deg, rgba(4, 24, 15, 0.25) 0%, rgba(4, 24, 15, 0.50) 100%);
+    linear-gradient(95deg, rgba(4, 22, 14, 0.62) 0%, rgba(4, 22, 14, 0.34) 52%, rgba(4, 22, 14, 0.16) 100%),
+    linear-gradient(180deg, rgba(4, 22, 14, 0.14) 0%, rgba(4, 22, 14, 0.42) 100%);
   pointer-events: none;
 }
 
@@ -760,21 +760,34 @@ svg.icon {
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 16px;
   align-items: end;
+}
+
+.hero-panel {
+  background: rgba(5, 28, 18, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  padding: 28px 30px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 @media (min-width: 960px) {
   .hero {
-    padding: 64px 0 72px;
-    min-height: 580px;
+    padding: 54px 0 60px;
+    min-height: 600px;
     display: flex;
     align-items: center;
   }
   .hero-grid {
-    grid-template-columns: 1.16fr 0.84fr;
-    gap: 44px;
+    grid-template-columns: 1.24fr 0.76fr;
+    gap: 36px;
     align-items: end;
+  }
+  .hero-panel {
+    padding: 34px 36px 30px;
   }
 }
 
@@ -950,15 +963,16 @@ svg.icon {
   transition: transform 0.18s var(--ease);
 }
 
-/* Primary Consultation Card — Deep Clinical Emerald */
+/* Primary Consultation Card — Luminous Clinical Emerald */
 .cta-consult {
-  background: linear-gradient(155deg, var(--emerald-800) 0%, var(--emerald-950) 100%);
-  border-color: transparent;
+  background: linear-gradient(145deg, #16945d 0%, #0b4a2e 100%);
+  border-color: rgba(110, 231, 183, 0.34);
   color: #ffffff;
-  box-shadow: 0 12px 28px rgba(10, 53, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(5, 32, 20, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 .cta-consult:hover {
-  box-shadow: 0 16px 34px rgba(10, 53, 34, 0.30);
+  background: linear-gradient(145deg, #19a86a 0%, #0e5938 100%);
+  box-shadow: 0 18px 36px rgba(5, 32, 20, 0.38);
 }
 .cta-consult .cta-icon-pill {
   background: rgba(255, 255, 255, 0.16);
@@ -1263,19 +1277,26 @@ svg.icon {
 @media (max-width: 959px) {
   .hero {
     background-position: center top;
+    background-size: 100% auto;
+    padding: 158px 0 22px;
   }
   .hero::before {
-    background: linear-gradient(180deg, rgba(4, 24, 15, 0.72) 0%, rgba(4, 24, 15, 0.85) 45%, rgba(4, 24, 15, 0.94) 100%);
+    background: linear-gradient(180deg, rgba(4, 22, 14, 0.05) 0%, rgba(4, 22, 14, 0.18) 128px, rgba(4, 22, 14, 0.92) 215px, #052014 100%);
+  }
+  .hero-panel {
+    padding: 18px 16px 16px;
+    border-radius: 22px;
+    background: rgba(6, 33, 21, 0.88);
   }
   .hero-visual {
-    order: -1;
+    order: 2;
     max-width: none;
     margin-left: 0;
   }
   .doctor-hero-card {
     padding: 10px 12px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
   }
   .hero-doctor-strip img {
     width: 46px;
