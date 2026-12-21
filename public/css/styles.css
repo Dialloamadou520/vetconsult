@@ -736,56 +736,23 @@ svg.icon {
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #052014 0%, #093521 100%);
-  padding: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #062115;
+  background-image: url('/assets/cabinet-hero.jpg');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 20px 0 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.hero-cabinet-banner {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  background: #062115;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-cabinet-banner::before {
+.hero::before {
   content: "";
   position: absolute;
-  inset: -20px;
-  background: url('/assets/cabinet-hero.jpg') center center / cover no-repeat;
-  filter: blur(24px) brightness(0.42);
-  transform: scale(1.08);
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(4, 22, 14, 0.62) 0%, rgba(4, 22, 14, 0.34) 52%, rgba(4, 22, 14, 0.16) 100%),
+    linear-gradient(180deg, rgba(4, 22, 14, 0.14) 0%, rgba(4, 22, 14, 0.42) 100%);
   pointer-events: none;
-}
-
-.hero-cabinet-banner::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 36px;
-  background: linear-gradient(180deg, transparent 0%, rgba(5, 32, 20, 0.85) 100%);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.hero-cabinet-banner img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 460px;
-  object-fit: contain;
-}
-
-.hero-body {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(180deg, #052014 0%, #0a3823 100%);
-  padding: 26px 0 36px;
 }
 
 .hero-grid {
@@ -793,26 +760,34 @@ svg.icon {
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
-  align-items: center;
+  gap: 16px;
+  align-items: end;
 }
 
 .hero-panel {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  box-shadow: none;
+  background: rgba(5, 28, 18, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  padding: 28px 30px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 @media (min-width: 960px) {
-  .hero-body {
-    padding: 40px 0 48px;
+  .hero {
+    padding: 54px 0 60px;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
   }
   .hero-grid {
-    grid-template-columns: 1.28fr 0.72fr;
-    gap: 40px;
-    align-items: center;
+    grid-template-columns: 1.24fr 0.76fr;
+    gap: 36px;
+    align-items: end;
+  }
+  .hero-panel {
+    padding: 34px 36px 30px;
   }
 }
 
@@ -1300,8 +1275,18 @@ svg.icon {
 }
 
 @media (max-width: 959px) {
-  .hero-body {
-    padding: 18px 0 24px;
+  .hero {
+    background-position: center top;
+    background-size: 100% auto;
+    padding: 158px 0 22px;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, rgba(4, 22, 14, 0.05) 0%, rgba(4, 22, 14, 0.18) 128px, rgba(4, 22, 14, 0.92) 215px, #052014 100%);
+  }
+  .hero-panel {
+    padding: 18px 16px 16px;
+    border-radius: 22px;
+    background: rgba(6, 33, 21, 0.88);
   }
   .hero-visual {
     order: 2;
