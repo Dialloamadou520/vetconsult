@@ -154,11 +154,26 @@ svg.icon {
 
 @media (max-width: 640px) {
   .demo-banner {
-    font-size: 0.69rem;
-    padding: 6px 10px;
+    font-size: 0.7rem;
+    padding: 7px 12px;
   }
   .demo-banner-inner {
-    gap: 3px 8px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+  }
+  #demo-banner-text {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .demo-pill,
+  .demo-banner a {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 
@@ -526,19 +541,32 @@ svg.icon {
 
 @media (max-width: 640px) {
   .header-inner {
-    min-height: 64px;
-    gap: 10px;
+    min-height: 60px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 9px;
   }
   .brand-logo-wrap {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
   .brand-name {
-    font-size: 0.92rem;
+    font-size: 0.84rem;
+    letter-spacing: -0.02em;
   }
   .brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .nav-ticket-btn,
+  .nav-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
 }
 
@@ -976,28 +1004,36 @@ svg.icon {
 
 @media (max-width: 559px) {
   .hero {
-    padding: 26px 0 34px;
+    padding: 18px 0 28px;
   }
   .hero-eyebrow {
-    font-size: 0.73rem;
-    padding: 5px 12px 5px 9px;
-    margin-bottom: 14px;
+    font-size: 0.69rem;
+    padding: 5px 11px 5px 9px;
+    margin-bottom: 12px;
+    gap: 7px;
   }
   .hero h1 {
-    margin-bottom: 12px;
+    font-size: 1.9rem;
+    margin-bottom: 10px;
   }
   .hero-lead {
-    margin-bottom: 20px;
-    font-size: 0.93rem;
+    margin-bottom: 16px;
+    font-size: 0.89rem;
+    line-height: 1.56;
+  }
+  .hero-cta-grid {
+    gap: 9px;
+    margin-bottom: 16px;
   }
   .hero-cta-card {
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto;
     align-items: center;
-    column-gap: 12px;
+    column-gap: 11px;
     row-gap: 2px;
-    padding: 13px 14px;
+    padding: 11px 13px;
+    border-radius: 14px;
   }
   .hero-cta-card .cta-card-top {
     display: contents;
@@ -1005,24 +1041,31 @@ svg.icon {
   .hero-cta-card .cta-icon-pill {
     grid-column: 1;
     grid-row: 1 / span 2;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
   }
   .hero-cta-card .cta-label {
     grid-column: 2;
     grid-row: 1;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
   .hero-cta-card .cta-sub {
     grid-column: 2;
     grid-row: 2;
-    font-size: 0.73rem;
+    font-size: 0.71rem;
   }
   .hero-cta-card .cta-price-pill {
     grid-column: 3;
     grid-row: 1 / span 2;
     align-self: center;
     white-space: nowrap;
+    font-size: 0.7rem;
+    padding: 4px 9px;
+  }
+  .trust-row {
+    gap: 8px 12px;
+    font-size: 0.76rem;
   }
 }
 
@@ -2702,44 +2745,223 @@ textarea.form-control {
 /* ==================== BARRE RAPIDE MOBILE ==================== */
 .mobile-quick-bar {
   position: fixed;
-  left: 10px;
-  right: 10px;
+  left: 12px;
+  right: 12px;
   bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 45;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.12fr 1fr 1fr;
   gap: 6px;
   padding: 6px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
   border: 1px solid rgba(15, 31, 23, 0.10);
   border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(5, 32, 20, 0.16);
+  box-shadow: 0 12px 32px rgba(5, 32, 20, 0.16);
 }
 
 .mobile-quick-bar button {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 8px 4px;
+  gap: 6px;
+  padding: 10px 8px;
   border-radius: 12px;
-  border: 0;
-  font-size: 0.69rem;
+  border: 1px solid transparent;
+  font-size: 0.73rem;
   font-weight: 800;
-  color: #fff;
-  transition: transform 0.14s var(--ease);
+  letter-spacing: -0.01em;
+  transition: transform 0.14s var(--ease), background-color 0.15s ease;
 }
 
 .mobile-quick-bar button:active {
   transform: scale(0.96);
 }
 
-.mobile-quick-bar .mq-consult { background: var(--emerald-800); }
-.mobile-quick-bar .mq-conseil { background: var(--gold-600); }
-.mobile-quick-bar .mq-urgence { background: var(--danger-600); }
+.mobile-quick-bar .mq-consult {
+  background: linear-gradient(145deg, var(--emerald-800), var(--emerald-950));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(10, 53, 34, 0.22);
+}
+.mobile-quick-bar .mq-conseil {
+  background: var(--gold-100);
+  color: var(--gold-700);
+  border-color: #f4d898;
+}
+.mobile-quick-bar .mq-urgence {
+  background: var(--danger-600);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(200, 30, 30, 0.22);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 36px 0;
+  }
+  .section-head {
+    margin-bottom: 22px;
+  }
+  .section-head h2 {
+    font-size: 1.52rem;
+    margin-bottom: 8px;
+  }
+  .section-head p {
+    font-size: 0.88rem;
+  }
+
+  /* Espèces compactes 2 colonnes horizontales */
+  .species-strip {
+    gap: 9px;
+  }
+  .species-chip {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    text-align: left;
+    column-gap: 10px;
+    row-gap: 1px;
+    padding: 11px 11px;
+    border-radius: 14px;
+  }
+  .species-icon-wrap {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .species-label {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.84rem;
+    line-height: 1.2;
+  }
+  .species-sub {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  /* Prestations plus compactes */
+  .services-grid {
+    gap: 16px;
+  }
+  .service-card {
+    padding: 20px 18px 18px;
+    border-radius: 18px;
+  }
+  .service-card-top {
+    margin-bottom: 12px;
+  }
+  .service-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .service-title {
+    font-size: 1.12rem;
+  }
+  .service-subtitle {
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+  }
+  .service-price {
+    padding: 11px 14px;
+    margin-bottom: 14px;
+  }
+  .service-price strong {
+    font-size: 1.42rem;
+  }
+  .service-features {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .service-features li {
+    font-size: 0.83rem;
+  }
+
+  /* Urgence spotlight compacte */
+  .urgency-spotlight {
+    padding: 24px 18px;
+    border-radius: 22px;
+    gap: 18px;
+  }
+  .urgency-spotlight h3 {
+    font-size: 1.4rem;
+    margin: 10px 0 8px;
+  }
+  .urgency-spotlight p {
+    font-size: 0.88rem;
+    line-height: 1.54;
+  }
+  .urgency-tags {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .urgency-tags span {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+  .urgency-action-box {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .urgency-action-box .price-big {
+    font-size: 1.7rem;
+    margin: 2px 0 12px;
+  }
+
+  /* Étapes parcours compactes */
+  .steps-grid {
+    gap: 11px;
+  }
+  .step-card {
+    padding: 16px 16px;
+    border-radius: 15px;
+  }
+  .step-top {
+    margin-bottom: 10px;
+  }
+  .step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+  }
+  .step-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .step-card h4 {
+    font-size: 0.93rem;
+  }
+  .step-card p {
+    font-size: 0.82rem;
+  }
+
+  /* TikTok card empilée proprement sur mobile */
+  .tiktok-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 16px;
+    gap: 14px;
+    border-radius: 18px;
+  }
+  .tiktok-card .btn-tiktok {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Retrouver ticket */
+  .recover-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+}
 
 @media (min-width: 780px) {
   .mobile-quick-bar {
