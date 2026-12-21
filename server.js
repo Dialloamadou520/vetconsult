@@ -1244,7 +1244,7 @@ module.exports = handleRequest;
 if (require.main === module) {
   const server = http.createServer(handleRequest);
   server.listen(PORT, HOST, () => {
-    console.log(`\n✅ Cabinet Vétérinaire Teranga Vet démarré sur http://localhost:${PORT}`);
+    console.log(`\n✅ SEN Urgences Véto démarré sur http://localhost:${PORT}`);
     console.log(`🔐 Espace administrateur : http://localhost:${PORT}/admin`);
     console.log(`💳 Mode de paiement : ${getPaymentMode().toUpperCase()}\n`);
   });

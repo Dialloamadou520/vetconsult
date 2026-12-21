@@ -88,7 +88,7 @@
       if (json.authenticated) {
         const sRes = await api('/api/admin/settings');
         $('#adm-brand-logo').src = sRes.settings.logo_url || '/assets/vet-logo.jpg';
-        $('#adm-brand-name').textContent = sRes.settings.clinic_name || 'Teranga Vet';
+        $('#adm-brand-name').textContent = sRes.settings.clinic_name || 'SEN Urgences Véto';
         showApp(json.user, json.payment_mode);
       } else {
         showLogin();
