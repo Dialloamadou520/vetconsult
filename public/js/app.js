@@ -891,6 +891,27 @@
     $('#recover-form').addEventListener('submit', handleRecoverSubmit);
   }
 
+  function initScrollReveal() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const targets = $$('.section-head, .species-chip, .service-card, .urgency-spotlight, .step-card, .clinic-photo-frame, .tiktok-card, .clinic-details-box, .recover-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+
+    targets.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.98) return;
+      el.classList.add('reveal-on-scroll');
+      el.style.transitionDelay = `${(idx % 3) * 35}ms`;
+      observer.observe(el);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     bindEvents();
     try {
@@ -898,6 +919,7 @@
     } catch (err) {
       console.error('Erreur chargement initial:', err);
     }
+    initScrollReveal();
 
     const params = new URLSearchParams(window.location.search);
     const ticketParam = params.get('ticket');
