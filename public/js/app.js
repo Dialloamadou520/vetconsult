@@ -1,9 +1,42 @@
 (() => {
   'use strict';
 
+  const DEFAULT_SERVICES = [
+    {
+      id: 1,
+      slug: 'consultation-veterinaire',
+      category: 'consultation',
+      title: 'Consultation vétérinaire en ligne',
+      subtitle: 'Diagnostic clinique à distance & suivi',
+      price_fcfa: 5000,
+      badge: 'Le plus demandé',
+      response_sla: 'Réponse sous 30 à 60 min'
+    },
+    {
+      id: 2,
+      slug: 'conseils-veterinaires',
+      category: 'conseil',
+      title: 'Conseils vétérinaires et zootechniques',
+      subtitle: 'Alimentation, élevage, vaccination & prévention',
+      price_fcfa: 3000,
+      badge: 'Éleveurs & propriétaires',
+      response_sla: 'Réponse dans la journée'
+    },
+    {
+      id: 3,
+      slug: 'urgence-veterinaire',
+      category: 'urgence',
+      title: 'Urgence vétérinaire 24h/24',
+      subtitle: 'Traitement prioritaire & mise en relation immédiate',
+      price_fcfa: 5000,
+      badge: 'Priorité absolue',
+      response_sla: 'Prise en charge prioritaire immédiate'
+    }
+  ];
+
   const state = {
     settings: null,
-    services: [],
+    services: DEFAULT_SERVICES.slice(),
     selectedService: null,
     selectedFiles: [],
     currentTicketCode: null,
@@ -133,9 +166,12 @@
 
   async function loadBootstrap() {
     const resp = await fetch('/api/public/bootstrap');
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
-    state.settings = data.settings;
-    state.services = data.services || [];
+    if (data.settings) state.settings = data.settings;
+    if (Array.isArray(data.services) && data.services.length > 0) {
+      state.services = data.services;
+    }
     renderBranding();
     renderServices();
   }
