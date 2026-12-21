@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plateforme numérique de consultation vétérinaire en ligne au Sénégal. Paiement sécurisé Wave & Orange Money, ticket électronique automatique et prise en charge 24h/24." />
+  <title>Consultation Vétérinaire en Ligne — Teranga Vet Sénégal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="/assets/vet-logo.jpg" />
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>
+    <div class="container demo-banner-inner">
+      <span class="demo-pill">Version démo</span>
+      <span id="demo-banner-text">Les paiements Wave &amp; Orange Money sont simulés avec confirmation webhook automatique.</span>
+      <a href="/admin">Espace vétérinaire →</a>
+    </div>
+  </div>
+
+  <!-- En-tête -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" aria-label="Retour à l'accueil">
+        <div class="brand-logo-wrap">
+          <img id="header-logo" class="brand-logo" src="/assets/vet-logo.jpg" alt="Logo du cabinet vétérinaire" />
+        </div>
+        <div class="brand-text">
+          <div id="header-clinic-name" class="brand-name">Cabinet Vétérinaire Teranga Vet</div>
+          <div id="header-clinic-sub" class="brand-sub">Consultation vétérinaire en ligne • Sénégal</div>
+        </div>
+      </a>
+
+      <nav class="header-nav" aria-label="Navigation principale">
+        <a href="#prestations" class="nav-link" data-nav-section="prestations">Prestations</a>
+        <a href="#urgence" class="nav-link nav-urgent" data-nav-section="urgence">
+          <span class="nav-urgent-dot" aria-hidden="true"></span>
+          Urgences
+        </a>
+        <a href="#parcours" class="nav-link" data-nav-section="parcours">Parcours</a>
+        <a href="#cabinet" class="nav-link" data-nav-section="cabinet">Le Vétérinaire</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#mon-ticket" class="nav-ticket-btn" aria-label="Retrouver mon ticket">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+          <span>Mon ticket</span>
+        </a>
+        <a href="/admin" class="btn btn-primary btn-sm nav-admin-btn">
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Espace Véto</span>
+        </a>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Menu mobile / tablette -->
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" hidden></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Menu mobile" hidden>
+    <div class="mobile-drawer-head">
+      <div class="brand" style="gap:10px;">
+        <div class="brand-logo-wrap" style="width:40px;height:40px;border-radius:11px;">
+          <img id="drawer-logo" class="brand-logo" src="/assets/vet-logo.jpg" alt="Logo" />
+        </div>
+        <div class="brand-text">
+          <div id="drawer-clinic-name" class="brand-name" style="font-size:0.93rem;">Teranga Vet</div>
+          <div class="brand-sub" style="font-size:0.7rem;">Navigation rapide</div>
+        </div>
+      </div>
+      <button type="button" id="mobile-drawer-close" class="modal-close" aria-label="Fermer le menu">&times;</button>
+    </div>
+
+    <div class="mobile-drawer-links">
+      <a href="#accueil" class="drawer-link" data-drawer-link>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Accueil</span>
+      </a>
+      <a href="#prestations" class="drawer-link" data-drawer-link>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+        <span>Prestations &amp; Tarifs</span>
+      </a>
+      <a href="#urgence" class="drawer-link drawer-urgent" data-drawer-link>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        <span>Urgence Vétérinaire</span>
+        <span class="badge badge-danger" style="margin-left:auto;">24h/24</span>
+      </a>
+      <a href="#parcours" class="drawer-link" data-drawer-link>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Comment ça marche</span>
+      </a>
+      <a href="#cabinet" class="drawer-link" data-drawer-link>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Le Vétérinaire &amp; Cabinet</span>
+      </a>
+      <a href="#mon-ticket" class="drawer-link" data-drawer-link>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        <span>Retrouver mon ticket</span>
+      </a>
+      <a id="drawer-tiktok-link" href="https://www.tiktok.com/@terangavet.sn" target="_blank" rel="noopener noreferrer" class="drawer-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
+        <span>Compte TikTok officiel</span>
+        <span style="margin-left:auto;color:var(--text-soft);font-size:0.85rem;">↗</span>
+      </a>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <div class="mobile-drawer-ctas">
+        <button type="button" class="btn btn-primary btn-sm btn-block" data-open-category="consultation" data-close-drawer>Consulter un vétérinaire</button>
+        <button type="button" class="btn btn-gold btn-sm btn-block" data-open-category="conseil" data-close-drawer>Demander un conseil</button>
+        <button type="button" class="btn btn-danger btn-sm btn-block" data-open-category="urgence" data-close-drawer>Urgence vétérinaire</button>
+      </div>
+      <a href="/admin" class="btn btn-outline btn-sm btn-block" style="margin-top:10px;">
+        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Espace administrateur vétérinaire
+      </a>
+    </div>
+  </aside>
+
+  <main id="accueil">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            Cabinet vétérinaire numérique • Demandes ouvertes 24h/24
+          </div>
+          <h1>
+            L’expertise d’un <span>médecin vétérinaire</span> accessible à distance
+          </h1>
+          <p class="hero-lead">
+            Accompagnement clinique et zootechnique pour vos bovins, ovins, caprins, volailles, chiens et chats.
+            Envoyez vos photos ou vidéos, réglez par <strong>Wave</strong> ou <strong>Orange Money</strong>,
+            et obtenez immédiatement votre <strong>ticket électronique sécurisé</strong>.
+          </p>
+
+          <div class="hero-cta-grid">
+            <button type="button" class="hero-cta-card cta-consult" data-open-category="consultation">
+              <div class="cta-card-top">
+                <span class="cta-icon-pill" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                </span>
+                <span class="cta-price-pill" id="hero-price-consultation">5 000 FCFA</span>
+              </div>
+              <span class="cta-label">CONSULTER UN VÉTÉRINAIRE</span>
+              <span class="cta-sub">Diagnostic &amp; suivi <span>→</span></span>
+            </button>
+
+            <button type="button" class="hero-cta-card cta-conseil" data-open-category="conseil">
+              <div class="cta-card-top">
+                <span class="cta-icon-pill" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+                </span>
+                <span class="cta-price-pill" id="hero-price-conseil">3 000 FCFA</span>
+              </div>
+              <span class="cta-label">DEMANDER UN CONSEIL</span>
+              <span class="cta-sub">Élevage &amp; prévention <span>→</span></span>
+            </button>
+
+            <button type="button" class="hero-cta-card cta-emergency" data-open-category="urgence">
+              <div class="cta-card-top">
+                <span class="cta-icon-pill" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                </span>
+                <span class="cta-price-pill" id="hero-price-urgence">5 000 FCFA</span>
+              </div>
+              <span class="cta-label">URGENCE VÉTÉRINAIRE</span>
+              <span class="cta-sub">Priorité immédiate <span>→</span></span>
+            </button>
+          </div>
+
+          <div class="trust-row">
+            <div class="payment-pills">
+              <span class="pay-pill wave"><span class="pay-monogram">W</span>Wave Sénégal</span>
+              <span class="pay-pill om"><span class="pay-monogram">OM</span>Orange Money</span>
+            </div>
+            <span class="trust-item">
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Ligne directe débloquée après paiement
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-metric-chip">
+            <div class="hero-metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <strong>Ticket PDF officiel</strong>
+              <span>Émis instantanément</span>
+            </div>
+          </div>
+
+          <div class="doctor-hero-card">
+            <div class="doctor-hero-img-wrap">
+              <span class="hero-floating-top">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                Praticien vérifié
+              </span>
+              <img id="hero-doctor-photo" src="/assets/vet-doctor.jpg" alt="Photo professionnelle du médecin vétérinaire" loading="eager" />
+              <div class="hero-floating-badge">
+                <div>
+                  <div id="hero-doctor-name" class="doc-name">Dr. Amadou Diallo</div>
+                  <div id="hero-doctor-title" class="doc-role">Médecin Vétérinaire • EISMV Dakar</div>
+                </div>
+                <div class="hero-doc-status" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ruban de réassurance -->
+    <section class="trust-strip" aria-label="Engagements qualité">
+      <div class="container">
+        <div class="trust-strip-grid">
+          <div class="trust-strip-item">
+            <div class="trust-strip-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <strong>Disponible 24h/24</strong>
+              <span>Dépôt des demandes à toute heure</span>
+            </div>
+          </div>
+          <div class="trust-strip-item">
+            <div class="trust-strip-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </div>
+            <div>
+              <strong>Wave &amp; Orange Money</strong>
+              <span>Paiement confirmé automatiquement</span>
+            </div>
+          </div>
+          <div class="trust-strip-item">
+            <div class="trust-strip-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+            </div>
+            <div>
+              <strong>Ticket &amp; Ordonnance PDF</strong>
+              <span>Téléchargeables et partageables</span>
+            </div>
+          </div>
+          <div class="trust-strip-item">
+            <div class="trust-strip-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <strong>Confidentialité garantie</strong>
+              <span>Photos, vidéos &amp; dossiers protégés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espèces animales -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 28px;">
+          <span class="section-kicker">Toutes espèces</span>
+          <h2>Un suivi adapté à vos animaux et élevages</h2>
+          <p>Sélectionnez une espèce pour démarrer rapidement votre demande de consultation ou de conseil.</p>
+        </div>
+        <div id="species-strip" class="species-strip"></div>
+      </div>
+    </section>
+
+    <!-- Prestations & Tarifs -->
+    <section id="prestations" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Prestations &amp; tarifs</span>
+          <h2>Des services clairs, tarifés en FCFA</h2>
+          <p>
+            Chaque paiement validé déclenche automatiquement la génération de votre ticket électronique unique
+            et débloque l’accès direct au médecin vétérinaire.
+          </p>
+        </div>
+        <div id="services-grid" class="services-grid">
+          <p style="text-align:center;color:var(--text-muted);grid-column:1/-1;">Chargement des prestations…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rubrique dédiée Urgence Vétérinaire -->
+    <section id="urgence" class="section">
+      <div class="container">
+        <div class="urgency-spotlight">
+          <div>
+            <span class="urgency-badge">
+              <span class="pulse-dot-white"></span>
+              Rubrique prioritaire 24h/24
+            </span>
+            <h3>URGENCE VÉTÉRINAIRE</h3>
+            <p>
+              Signalez une situation critique directement chez le médecin vétérinaire. Décrivez le problème,
+              transmettez des photos ou vidéos et accédez immédiatement au praticien dès validation du paiement Mobile Money.
+            </p>
+            <div class="urgency-tags">
+              <span>Mise bas difficile</span>
+              <span>Intoxication</span>
+              <span>Blessure grave</span>
+              <span>Mortalité subite</span>
+              <span>Détresse respiratoire</span>
+            </div>
+          </div>
+          <div class="urgency-action-box">
+            <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;font-weight:700;">Tarif urgence fixe</div>
+            <div id="spotlight-urgence-price" class="price-big">5 000 FCFA</div>
+            <button type="button" class="btn btn-urgency-white btn-lg btn-block" data-open-category="urgence">
+              URGENCE VÉTÉRINAIRE
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <div style="font-size:0.74rem;margin-top:10px;opacity:0.86;">Prise en charge prioritaire en tête de file</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parcours automatisé -->
+    <section id="parcours" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Parcours automatisé</span>
+          <h2>Comment fonctionne votre consultation</h2>
+          <p>Quatre étapes fluides et sécurisées, conçues pour fonctionner parfaitement depuis votre téléphone.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-num">1</div>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+            </div>
+            <h4>Choisissez la prestation</h4>
+            <p>Consultation (5 000 FCFA), Conseil zootechnique (3 000 FCFA) ou Urgence vétérinaire (5 000 FCFA).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-num">2</div>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 15-4-4-6 6"/></svg>
+              </div>
+            </div>
+            <h4>Décrivez &amp; illustrez</h4>
+            <p>Indiquez l’espèce, les symptômes ou questions et joignez vos photos et vidéos en toute confidentialité.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-num">3</div>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+            </div>
+            <h4>Payez par Mobile Money</h4>
+            <p>Règlement direct via Wave Sénégal ou Orange Money avec confirmation automatique par notification sécurisée.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-num">4</div>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+            </div>
+            <h4>Ticket &amp; accès débloqué</h4>
+            <p>Téléchargez votre ticket PDF à usage unique, partagez-le sur WhatsApp et contactez directement le vétérinaire.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Présentation du médecin vétérinaire & du cabinet -->
+    <section id="cabinet" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Votre praticien</span>
+          <h2 id="clinic-section-title">Cabinet Vétérinaire Teranga Vet</h2>
+          <p>Un cabinet moderne et engagé pour la santé animale et la réussite des éleveurs au Sénégal.</p>
+        </div>
+
+        <div class="clinic-grid">
+          <div>
+            <div class="clinic-photo-frame">
+              <img id="clinic-photo" src="/assets/vet-clinic.jpg" alt="Photo du cabinet vétérinaire" loading="lazy" />
+              <div class="clinic-photo-caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="clinic-photo-loc">Saint-Louis, Sénégal</span>
+              </div>
+            </div>
+
+            <!-- Lien TikTok professionnel -->
+            <div class="tiktok-card">
+              <div class="tiktok-left">
+                <div class="tiktok-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <div>
+                  <h4>Suivez nos interventions sur TikTok</h4>
+                  <p id="tiktok-desc">Découvrez nos vidéos de terrain, conseils éleveurs et interventions vérifiées sur <strong id="tiktok-handle">@terangavet.sn</strong>.</p>
+                </div>
+              </div>
+              <a id="tiktok-link" href="https://www.tiktok.com/@terangavet.sn" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok btn-sm">
+                Consulter le profil ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="clinic-details-box">
+            <div class="doc-header-block">
+              <div id="doc-credentials" class="badge badge-gold" style="margin-bottom:10px;">Ordre National des Vétérinaires</div>
+              <h3 id="doc-name-full" style="margin:0 0 4px;font-size:1.48rem;letter-spacing:-0.02em;color:var(--emerald-950);">Dr. Amadou Diallo</h3>
+              <div id="doc-title-full" style="font-size:0.89rem;font-weight:700;color:var(--emerald-700);margin-bottom:12px;">Médecin Vétérinaire</div>
+              <p id="doc-bio" style="margin:0;color:var(--text-secondary);font-size:0.93rem;line-height:1.62;"></p>
+            </div>
+
+            <ul id="doc-activities" class="info-list"></ul>
+
+            <div class="clinic-meta-card">
+              <div class="clinic-meta-row">
+                <div class="clinic-meta-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <strong>Localisation</strong>
+                  <div id="clinic-location">Saint-Louis, Sénégal</div>
+                  <div style="color:var(--text-muted);font-size:0.81rem;" id="clinic-address-detail"></div>
+                </div>
+              </div>
+              <div class="clinic-meta-row">
+                <div class="clinic-meta-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <div>
+                  <strong>Disponibilités</strong>
+                  <div id="clinic-hours"></div>
+                </div>
+              </div>
+              <div class="clinic-meta-row">
+                <div class="clinic-meta-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </div>
+                <div>
+                  <strong>Contact administratif</strong>
+                  <div id="clinic-email">contact@terangavet.sn</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-lock-card">
+              <div class="contact-lock-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <strong style="display:block;font-size:0.9rem;color:var(--emerald-950);margin-bottom:3px;">Ligne directe du vétérinaire sécurisée</strong>
+                <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);line-height:1.5;">
+                  Afin d’assurer une prise en charge rigoureuse et prioritaire, le numéro de téléphone et le WhatsApp direct du praticien sont
+                  <strong>débloqués automatiquement sur votre ticket électronique</strong> dès confirmation du paiement.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retrouver mon ticket -->
+    <section id="mon-ticket" class="section section-alt">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:26px;">
+          <span class="section-kicker">Suivi &amp; ordonnances</span>
+          <h2>Retrouver mon ticket électronique</h2>
+          <p>Vous avez déjà effectué un paiement ? Entrez votre référence ticket et votre numéro pour accéder à votre espace, télécharger le PDF ou consulter vos ordonnances.</p>
+        </div>
+
+        <div class="recover-card">
+          <div id="recover-alert" class="alert alert-error" hidden></div>
+          <form id="recover-form" class="recover-form-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="recover-code">Référence du ticket</label>
+              <input id="recover-code" class="form-control tabular" type="text" placeholder="Ex : TVT-2026-AB12CD" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="recover-phone">Numéro de téléphone</label>
+              <input id="recover-phone" class="form-control tabular" type="tel" placeholder="Ex : 77 123 45 67" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="height:46px;">Ouvrir mon ticket</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img id="footer-logo" src="/assets/vet-logo.jpg" alt="Logo" />
+            <div>
+              <h4 id="footer-clinic-name" style="margin:0;">Cabinet Vétérinaire Teranga Vet</h4>
+              <span style="font-size:0.76rem;color:#9cc0aa;">Télémédecine vétérinaire • Sénégal</span>
+            </div>
+          </div>
+          <p id="footer-tagline">Médecine vétérinaire à distance, conseils zootechniques et urgences en ligne pour tous les éleveurs et propriétaires d’animaux au Sénégal.</p>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="pay-pill wave"><span class="pay-monogram">W</span>Wave Sénégal</span>
+            <span class="pay-pill om"><span class="pay-monogram">OM</span>Orange Money</span>
+          </div>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#prestations">Consultation vétérinaire en ligne</a></li>
+            <li><a href="#prestations">Conseils vétérinaires et zootechniques</a></li>
+            <li><a href="#urgence">Urgence vétérinaire 24h/24</a></li>
+            <li><a href="#mon-ticket">Retrouver mon ticket PDF</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Cabinet &amp; Vérification</h4>
+          <ul>
+            <li id="footer-location">Saint-Louis, Sénégal</li>
+            <li><a id="footer-tiktok" href="https://www.tiktok.com/@terangavet.sn" target="_blank" rel="noopener noreferrer">Compte TikTok officiel ↗</a></li>
+            <li><span id="footer-email">contact@terangavet.sn</span></li>
+            <li><a href="/admin">Accès administrateur vétérinaire</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> <span id="footer-copy-name">Teranga Vet</span> — Tous droits réservés.</span>
+        <span>Données confidentielles • Paiements sécurisés • Tickets à usage unique</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barre rapide mobile -->
+  <nav class="mobile-quick-bar" aria-label="Actions rapides">
+    <button type="button" class="mq-consult" data-open-category="consultation">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+      Consulter
+    </button>
+    <button type="button" class="mq-conseil" data-open-category="conseil">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      Conseil
+    </button>
+    <button type="button" class="mq-urgence" data-open-category="urgence">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      Urgence
+    </button>
+  </nav>
+
+  <!-- ==================== MODALE PARCOURS CLIENT ==================== -->
+  <div id="flow-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="flow-modal-title">
+    <div class="modal-dialog wide">
+      <div id="flow-modal-header" class="modal-header">
+        <div>
+          <h3 id="flow-modal-title">Nouvelle demande</h3>
+          <div id="flow-modal-subtitle" style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="modal-close" id="flow-modal-close" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="flow-stepper" aria-hidden="true">
+          <div class="flow-step active" data-step="1"><div class="flow-step-bar"></div><span>1. Demande</span></div>
+          <div class="flow-step" data-step="2"><div class="flow-step-bar"></div><span>2. Paiement</span></div>
+          <div class="flow-step" data-step="3"><div class="flow-step-bar"></div><span>3. Ticket</span></div>
+          <div class="flow-step" data-step="4"><div class="flow-step-bar"></div><span>4. Accès Véto</span></div>
+        </div>
+
+        <div id="flow-alert" class="alert alert-error" hidden></div>
+
+        <!-- Étape 1 : Formulaire demande -->
+        <form id="request-form">
+          <div id="selected-service-summary" class="selected-svc-bar">
+            <div>
+              <div id="req-svc-title" style="font-weight:800;color:var(--emerald-950);">Consultation</div>
+              <div id="req-svc-sla" style="font-size:0.78rem;color:var(--text-muted);">Réponse rapide</div>
+            </div>
+            <div style="text-align:right;">
+              <strong id="req-svc-price" class="tabular" style="font-size:1.18rem;color:var(--emerald-800);">5 000 FCFA</strong>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="req-name">Votre nom complet *</label>
+              <input id="req-name" name="client_name" class="form-control" type="text" placeholder="Ex : Mamadou Sarr" required />
+            </div>
+            <div class="form-group">
+              <label for="req-phone">Téléphone (Sénégal) *</label>
+              <input id="req-phone" name="client_phone" class="form-control tabular" type="tel" placeholder="Ex : 77 123 45 67" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="req-species">Espèce animale *</label>
+              <select id="req-species" name="species" class="form-control" required>
+                <option value="">Sélectionner…</option>
+                <option value="Bovins">Bovins (vaches, taureaux, veaux)</option>
+                <option value="Ovins">Ovins (moutons, brebis, agneaux)</option>
+                <option value="Caprins">Caprins (chèvres, boucs)</option>
+                <option value="Volailles">Volailles (poulets, pondeuses, dindes)</option>
+                <option value="Chiens">Chiens</option>
+                <option value="Chats">Chats</option>
+                <option value="Équins">Équins (chevaux, ânes)</option>
+                <option value="Porcins">Porcins</option>
+                <option value="Lapins">Lapins</option>
+                <option value="Autre">Autre espèce</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="req-location">Localité / Région</label>
+              <input id="req-location" name="client_location" class="form-control" type="text" placeholder="Ex : Saint-Louis, Louga, Thiès, Richard-Toll…" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="req-topic">Sujet / Domaine</label>
+              <select id="req-topic" name="topic" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="req-count">Nombre d’animaux concernés</label>
+              <input id="req-count" name="animal_count" class="form-control tabular" type="number" min="1" max="50000" value="1" />
+            </div>
+          </div>
+
+          <div id="urgency-level-group" class="form-group" hidden>
+            <label for="req-urgency">Niveau d’urgence *</label>
+            <select id="req-urgency" name="urgency_level" class="form-control">
+              <option value="critique">Critique — Danger vital immédiat / mortalité en cours</option>
+              <option value="elevee">Élevée — Symptômes graves depuis quelques heures</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="req-description">Description détaillée du problème *</label>
+            <textarea id="req-description" name="description" class="form-control" placeholder="Décrivez les symptômes observés, depuis quand ils apparaissent, l’alimentation, les traitements déjà essayés…" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Photos et vidéos (optionnel — max 5 fichiers, 25 Mo/fichier)</label>
+            <div id="upload-zone" class="upload-zone" tabindex="0">
+              <div class="upload-icon-circle" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div style="font-weight:700;color:var(--emerald-900);font-size:0.9rem;">Ajouter des photos ou vidéos</div>
+              <div style="font-size:0.77rem;color:var(--text-muted);">Appuyez pour choisir ou déposer vos fichiers (JPG, PNG, WEBP, MP4, MOV)</div>
+              <input id="req-files" type="file" accept="image/*,video/*" multiple hidden />
+            </div>
+            <div id="upload-preview-list" class="upload-preview-list"></div>
+          </div>
+
+          <button type="submit" id="req-submit-btn" class="btn btn-primary btn-lg btn-block">
+            Continuer vers le paiement sécurisé →
+          </button>
+          <p style="text-align:center;font-size:0.76rem;color:var(--text-muted);margin:12px 0 0;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Vos données, photos et vidéos restent strictement confidentielles.
+          </p>
+        </form>
+
+        <!-- Étape 2 : Choix & paiement Mobile Money -->
+        <div id="payment-step" hidden>
+          <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+            <div>
+              <div style="font-size:0.71rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Référence dossier</div>
+              <strong id="pay-ticket-code" class="tabular" style="font-size:1.05rem;">TVT-2026-XXXXXX</strong>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.71rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Montant à payer</div>
+              <strong id="pay-amount" class="tabular" style="font-size:1.25rem;color:var(--emerald-800);">5 000 FCFA</strong>
+            </div>
+          </div>
+
+          <div id="pay-choose-panel">
+            <label style="display:block;font-size:0.84rem;font-weight:800;margin-bottom:10px;color:var(--emerald-950);">Choisissez votre moyen de paiement Mobile Money :</label>
+            <div class="provider-grid">
+              <button type="button" class="provider-card wave selected" data-provider="wave">
+                <div class="provider-mark wave">W</div>
+                <strong>Wave Sénégal</strong>
+                <small>Confirmation instantanée</small>
+              </button>
+              <button type="button" class="provider-card orange_money" data-provider="orange_money">
+                <div class="provider-mark orange_money">OM</div>
+                <strong>Orange Money</strong>
+                <small>Sénégal (#144# / Max it)</small>
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label for="pay-phone">Numéro Mobile Money à débiter *</label>
+              <input id="pay-phone" class="form-control tabular" type="tel" placeholder="Ex : 77 123 45 67" />
+              <span class="form-hint">Le numéro utilisé sur votre compte Wave ou Orange Money Sénégal.</span>
+            </div>
+
+            <button type="button" id="pay-initiate-btn" class="btn btn-primary btn-lg btn-block">
+              Payer maintenant
+            </button>
+            <button type="button" id="pay-back-btn" class="btn btn-ghost btn-sm btn-block" style="margin-top:8px;">
+              ← Modifier ma demande
+            </button>
+          </div>
+
+          <!-- Checkout / validation webhook -->
+          <div id="pay-checkout-panel" hidden>
+            <div id="checkout-sim-box" class="checkout-sim-box wave">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong id="checkout-provider-label">Wave Sénégal</strong>
+                <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;" id="checkout-mode-badge">SIMULATION DÉMO</span>
+              </div>
+              <div class="amount" id="checkout-amount">5 000 FCFA</div>
+              <div style="font-size:0.86rem;opacity:0.92;line-height:1.55;">
+                Marchand : <strong id="checkout-merchant">TERANGA VET</strong><br/>
+                Numéro : <strong id="checkout-phone" class="tabular">77 123 45 67</strong> • Réf. : <strong id="checkout-ref" class="tabular">WV-XXX</strong>
+              </div>
+              <div id="checkout-demo-controls" class="checkout-sim-actions">
+                <button type="button" id="sim-confirm-btn" class="btn btn-lg" style="background:#fff;color:#065f46;">
+                  Confirmer le paiement (webhook HMAC)
+                </button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button type="button" id="sim-fail-btn" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.32);">Simuler un échec</button>
+                  <button type="button" id="sim-cancel-btn" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.32);">Annuler</button>
+                </div>
+              </div>
+              <div id="checkout-live-controls" hidden style="margin-top:14px;">
+                <a id="checkout-live-link" href="#" target="_blank" rel="noopener" class="btn btn-lg btn-block" style="background:#fff;color:#065f46;">
+                  Ouvrir l’application de paiement →
+                </a>
+                <p style="font-size:0.8rem;margin:8px 0 0;opacity:0.9;">Vérification automatique de la confirmation en cours…</p>
+              </div>
+            </div>
+            <button type="button" id="pay-change-provider-btn" class="btn btn-ghost btn-sm btn-block">← Changer de moyen de paiement</button>
+          </div>
+        </div>
+
+        <!-- Étapes 3 & 4 : Ticket électronique + Accès direct + Chat & Ordonnances -->
+        <div id="ticket-step" hidden>
+          <div id="printable-ticket-area"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

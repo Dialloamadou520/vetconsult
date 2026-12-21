@@ -1,0 +1,13 @@
+{
+  "name": "vetconsult-teranga",
+  "version": "1.0.0",
+  "description": "Plateforme numérique de consultation vétérinaire en ligne — Paiement Wave & Orange Money Sénégal, tickets électroniques sécurisés et espace administrateur.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

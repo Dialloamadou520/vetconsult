@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Administrateur Vétérinaire — Teranga Vet</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="/assets/vet-logo.jpg" />
+</head>
+<body class="admin-body">
+
+  <!-- Écran de connexion -->
+  <div id="admin-login-view" class="admin-login-wrap" hidden>
+    <div class="admin-login-card">
+      <div style="text-align:center;margin-bottom:22px;">
+        <img src="/assets/vet-logo.jpg" alt="Logo Teranga Vet" style="width:64px;height:64px;border-radius:16px;margin:0 auto 12px;border:2px solid var(--emerald-100);object-fit:cover;" />
+        <h1 style="margin:0 0 4px;font-size:1.35rem;color:var(--emerald-950);">Espace Vétérinaire</h1>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">Tableau de bord privé — Gestion des consultations, paiements et ordonnances</p>
+      </div>
+
+      <div id="login-alert" class="alert alert-error" hidden></div>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="login-email">E-mail professionnel</label>
+          <input id="login-email" class="form-control" type="email" required autocomplete="username" placeholder="veto@terangavet.sn" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Mot de passe</label>
+          <input id="login-password" class="form-control" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg btn-block">Se connecter</button>
+      </form>
+
+      <div id="demo-login-hint" class="alert alert-warn" style="margin-top:16px;margin-bottom:0;font-size:0.8rem;">
+        <strong>Accès démonstration :</strong><br/>
+        E-mail : <code>veto@terangavet.sn</code><br/>
+        Mot de passe : <code>TerangaVet2026!</code>
+      </div>
+
+      <div style="text-align:center;margin-top:16px;">
+        <a href="/" style="font-size:0.84rem;color:var(--emerald-800);font-weight:700;">← Retour à la plateforme publique</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau de bord -->
+  <div id="admin-app-view" class="admin-shell" hidden>
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <img id="adm-brand-logo" src="/assets/vet-logo.jpg" alt="Logo" />
+        <div style="min-width:0;">
+          <strong style="display:block;font-size:0.9rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="adm-brand-name">Teranga Vet</strong>
+          <small style="color:#9fc2ae;font-size:0.74rem;" id="adm-user-name">Dr. Amadou Diallo</small>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu administrateur">
+        <button type="button" data-tab="overview" class="active"><span>📊 Vue d’ensemble</span></button>
+        <button type="button" data-tab="urgences"><span>🚨 Urgences</span><span id="badge-urgences" class="badge badge-danger" hidden>0</span></button>
+        <button type="button" data-tab="requests"><span>🩺 Consultations</span><span id="badge-waiting" class="badge badge-gold" hidden>0</span></button>
+        <button type="button" data-tab="payments"><span>💳 Paiements &amp; Tickets</span></button>
+        <button type="button" data-tab="prescriptions"><span>📄 Ordonnances</span></button>
+        <button type="button" data-tab="services"><span>🏷️ Prestations &amp; Tarifs</span></button>
+        <button type="button" data-tab="settings"><span>⚙️ Cabinet &amp; Profil</span></button>
+      </nav>
+
+      <div style="margin-top:auto;display:grid;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);">
+        <a href="/" target="_blank" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">Voir le site client ↗</a>
+        <button type="button" id="adm-logout-btn" class="btn btn-sm" style="background:rgba(220,38,38,0.22);color:#fecaca;">Déconnexion</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="adm-page-title">Vue d’ensemble</h1>
+          <div style="font-size:0.82rem;color:var(--text-muted);" id="adm-mode-indicator">Mode démonstration actif</div>
+        </div>
+        <button type="button" id="adm-refresh-btn" class="btn btn-outline btn-sm">↻ Actualiser</button>
+      </div>
+
+      <div id="adm-toast" class="alert alert-success" hidden></div>
+
+      <!-- TAB: VUE D'ENSEMBLE -->
+      <section data-panel="overview"></section>
+
+      <!-- TAB: URGENCES -->
+      <section data-panel="urgences" hidden></section>
+
+      <!-- TAB: CONSULTATIONS / HISTORIQUE -->
+      <section data-panel="requests" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Demandes &amp; historique des consultations</h2>
+          </div>
+          <div class="filter-bar">
+            <input id="filter-q" class="form-control" type="search" placeholder="Rechercher ticket, nom, tél…" />
+            <select id="filter-status" class="form-control">
+              <option value="">Tous les statuts</option>
+              <option value="paid_waiting">Payé — En attente</option>
+              <option value="in_progress">En cours</option>
+              <option value="closed">Clôturé</option>
+              <option value="awaiting_payment">Paiement en attente</option>
+              <option value="cancelled">Annulé</option>
+            </select>
+            <select id="filter-category" class="form-control">
+              <option value="">Toutes prestations</option>
+              <option value="consultation">Consultation</option>
+              <option value="conseil">Conseil</option>
+              <option value="urgence">Urgence</option>
+            </select>
+            <select id="filter-species" class="form-control">
+              <option value="">Toutes espèces</option>
+              <option value="Bovins">Bovins</option>
+              <option value="Ovins">Ovins</option>
+              <option value="Caprins">Caprins</option>
+              <option value="Volailles">Volailles</option>
+              <option value="Chiens">Chiens</option>
+              <option value="Chats">Chats</option>
+            </select>
+            <button type="button" id="filter-apply-btn" class="btn btn-primary btn-sm">Filtrer</button>
+          </div>
+          <div id="requests-table-wrap" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: PAIEMENTS & TICKETS -->
+      <section data-panel="payments" hidden></section>
+
+      <!-- TAB: ORDONNANCES -->
+      <section data-panel="prescriptions" hidden></section>
+
+      <!-- TAB: PRESTATIONS & TARIFS -->
+      <section data-panel="services" hidden></section>
+
+      <!-- TAB: PARAMETRES CABINET -->
+      <section data-panel="settings" hidden></section>
+    </main>
+  </div>
+
+  <!-- MODALE DOSSIER CLIENT -->
+  <div id="dossier-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-dialog wide">
+      <div class="modal-header" id="dossier-modal-header">
+        <div>
+          <h3 id="dossier-modal-title">Dossier</h3>
+          <div id="dossier-modal-sub" style="font-size:0.8rem;color:var(--text-muted);"></div>
+        </div>
+        <button type="button" class="modal-close" id="dossier-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="dossier-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODALE PRESTATION -->
+  <div id="service-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="service-modal-title">Modifier la prestation</h3>
+        <button type="button" class="modal-close" id="service-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="service-form">
+          <input type="hidden" id="svc-id" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="svc-category">Catégorie</label>
+              <select id="svc-category" class="form-control">
+                <option value="consultation">Consultation</option>
+                <option value="conseil">Conseil zootechnique</option>
+                <option value="urgence">Urgence vétérinaire</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="svc-price">Tarif fixe (FCFA)</label>
+              <input id="svc-price" class="form-control" type="number" min="0" step="100" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="svc-title">Titre de la prestation</label>
+            <input id="svc-title" class="form-control" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="svc-subtitle">Sous-titre court</label>
+            <input id="svc-subtitle" class="form-control" type="text" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="svc-cta">Libellé du bouton</label>
+              <input id="svc-cta" class="form-control" type="text" placeholder="Ex : CONSULTER" />
+            </div>
+            <div class="form-group">
+              <label for="svc-badge">Badge</label>
+              <input id="svc-badge" class="form-control" type="text" placeholder="Ex : Priorité 24h/24" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="svc-sla">Délai de réponse affiché</label>
+              <input id="svc-sla" class="form-control" type="text" placeholder="Ex : Réponse sous 30–60 min" />
+            </div>
+            <div class="form-group">
+              <label for="svc-active">Visibilité</label>
+              <select id="svc-active" class="form-control">
+                <option value="1">Active (visible aux clients)</option>
+                <option value="0">Désactivée (masquée)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="svc-features">Points inclus (1 par ligne)</label>
+            <textarea id="svc-features" class="form-control" style="min-height:95px;"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" id="svc-cancel-btn" class="btn btn-outline">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
