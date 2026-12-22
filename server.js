@@ -95,6 +95,11 @@ function sendJson(res, status, data) {
 }
 
 function readRawBody(req, maxBytes = 1024 * 1024) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'string') return Promise.resolve(req.body);
+    if (Buffer.isBuffer(req.body)) return Promise.resolve(req.body.toString('utf8'));
+    if (typeof req.body === 'object') return Promise.resolve(JSON.stringify(req.body));
+  }
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
@@ -113,6 +118,11 @@ function readRawBody(req, maxBytes = 1024 * 1024) {
 }
 
 async function readJson(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body;
+    const str = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : String(req.body);
+    return str.trim() ? JSON.parse(str) : {};
+  }
   const raw = await readRawBody(req);
   if (!raw.trim()) return {};
   return JSON.parse(raw);
@@ -799,8 +809,8 @@ async function handleApi(req, res, urlObj) {
       return sendJson(res, 401, { error: 'Identifiants incorrects. Vérifiez votre e-mail et mot de passe.' });
     }
     cleanupExpiredSessions();
-    const { rawToken } = createSession(user.id);
-    const isSecure = req.headers['x-forwarded-proto'] === 'https';
+    const { rawToken } = createSession(user);
+    const isSecure = req.headers['x-forwarded-proto'] === 'https' || IS_VERCEL;
     setSessionCookie(res, rawToken, isSecure);
     return sendJson(res, 200, { user });
   }
