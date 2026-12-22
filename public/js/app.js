@@ -1,41 +1,92 @@
 (() => {
   'use strict';
 
+  const DEFAULT_SETTINGS = {
+    clinic_name: 'SEN Urgences Véto',
+    clinic_tagline: 'Médecine vétérinaire rurale & urbaine • Télémédecine 24h/24',
+    doctor_name: 'Dr. Fallou Thiam',
+    doctor_title: 'Médecin Vétérinaire — Docteur en Médecine Vétérinaire (EISMV Dakar)',
+    doctor_bio: 'Fort de plus de 10 ans d’expérience en élevage sahélien et médecine des animaux de compagnie, j’accompagne les éleveurs, fermes agricoles et familles au Sénégal pour des diagnostics rapides, des conseils zootechniques fiables et des interventions d’urgence à distance.',
+    doctor_credentials: 'Inscrit à l’Ordre National des Vétérinaires du Sénégal • N° ONVS-0418 (Démo)',
+    activities: [
+      'Consultations vétérinaires à distance et orientation diagnostique',
+      'Médecine préventive, vaccination et plans de prophylaxie',
+      'Conseils en alimentation animale, reproduction et gestion de troupeau',
+      'Prise en charge prioritaire des urgences d’élevage et de compagnie'
+    ],
+    specialties: ['Bovins', 'Ovins', 'Caprins', 'Volailles', 'Chiens', 'Chats'],
+    location: 'Saint-Louis, Sénégal',
+    address_detail: 'Cabinet vétérinaire basé à Saint-Louis — Intervention à distance partout au Sénégal',
+    opening_hours: 'Demandes en ligne 24h/24 • Prise en charge directe 7j/7 (07h30 – 22h00, urgences prioritaires)',
+    tiktok_url: 'https://www.tiktok.com/@terangavet.sn',
+    tiktok_handle: '@terangavet.sn',
+    public_email: 'contact@terangavet.sn',
+    logo_url: '/assets/vet-logo.jpg',
+    doctor_photo_url: '/assets/vet-doctor.jpg',
+    clinic_photo_url: '/assets/vet-clinic.jpg',
+    payment_mode: 'demo',
+    demo_notice: 'Version de démonstration — Les paiements Wave & Orange Money sont simulés avec confirmation webhook automatique. Identifiants et coordonnées modifiables depuis l’espace vétérinaire.'
+  };
+
   const DEFAULT_SERVICES = [
     {
       id: 1,
-      slug: 'consultation-veterinaire',
+      slug: 'consultation-en-ligne',
       category: 'consultation',
       title: 'Consultation vétérinaire en ligne',
-      subtitle: 'Diagnostic clinique à distance & suivi',
+      subtitle: 'Évaluation personnalisée des symptômes & orientation diagnostique',
+      description: 'Échangez directement avec le médecin vétérinaire après validation du paiement. Transmettez vos photos et vidéos pour obtenir une évaluation fiable et des recommandations adaptées.',
+      features: [
+        'Consultation personnalisée avec le médecin vétérinaire',
+        'Échange détaillé sur les symptômes et la santé de l’animal',
+        'Envoi de photos et de vidéos haute lisibilité',
+        'Orientation diagnostique, recommandations & ordonnance PDF si besoin'
+      ],
       price_fcfa: 5000,
+      cta_label: 'CONSULTER UN VÉTÉRINAIRE',
       badge: 'Le plus demandé',
-      response_sla: 'Réponse sous 30 à 60 min'
+      response_sla: 'Réponse prioritaire sous 30 à 60 min'
     },
     {
       id: 2,
-      slug: 'conseils-veterinaires',
+      slug: 'conseils-veterinaires-zootechniques',
       category: 'conseil',
       title: 'Conseils vétérinaires et zootechniques',
-      subtitle: 'Alimentation, élevage, vaccination & prévention',
+      subtitle: 'Accompagnement technique pour améliorer la santé & la rentabilité',
+      description: 'Obtenez l’avis d’un vétérinaire pour optimiser votre élevage : alimentation, reproduction, vaccination, prévention des maladies et conduite quotidienne de vos animaux.',
+      features: [
+        'Alimentation animale & rationnement équilibré',
+        'Suivi de la reproduction et productivité',
+        'Prophylaxie, déparasitage et calendrier de vaccination',
+        'Gestion sanitaire des élevages & prévention des maladies'
+      ],
       price_fcfa: 3000,
-      badge: 'Éleveurs & propriétaires',
-      response_sla: 'Réponse dans la journée'
+      cta_label: 'DEMANDER UN CONSEIL',
+      badge: 'Idéal éleveurs',
+      response_sla: 'Réponse détaillée sous 1 à 2 h'
     },
     {
       id: 3,
       slug: 'urgence-veterinaire',
       category: 'urgence',
-      title: 'Urgence vétérinaire 24h/24',
-      subtitle: 'Traitement prioritaire & mise en relation immédiate',
+      title: 'Urgence vétérinaire en ligne',
+      subtitle: 'Signalement immédiat & prise en charge prioritaire en direct',
+      description: 'Situation critique (mise bas difficile, intoxication, blessure grave, mortalité subite dans le troupeau) ? Décrivez l’urgence, joignez des photos/vidéos et accédez immédiatement au vétérinaire après paiement.',
+      features: [
+        'Signalement prioritaire en tête de file chez le vétérinaire',
+        'Transmission immédiate de photos et vidéos de la situation',
+        'Déblocage instantané du contact direct après paiement confirmé',
+        'Instructions de premiers secours en attendant l’intervention'
+      ],
       price_fcfa: 5000,
-      badge: 'Priorité absolue',
-      response_sla: 'Prise en charge prioritaire immédiate'
+      cta_label: 'URGENCE VÉTÉRINAIRE',
+      badge: 'Priorité 24h/24',
+      response_sla: 'Traitement immédiat en priorité absolue'
     }
   ];
 
   const state = {
-    settings: null,
+    settings: { ...DEFAULT_SETTINGS },
     services: DEFAULT_SERVICES.slice(),
     selectedService: null,
     selectedFiles: [],
@@ -950,6 +1001,8 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     bindEvents();
+    renderBranding();
+    renderServices();
     try {
       await loadBootstrap();
     } catch (err) {
