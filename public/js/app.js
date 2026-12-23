@@ -516,8 +516,10 @@
           payer_phone: $('#pay-phone').value.trim()
         })
       });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Impossible d’initier le paiement.');
+      const rawText = await resp.text();
+      let data = {};
+      try { data = rawText ? JSON.parse(rawText) : {}; } catch {}
+      if (!resp.ok) throw new Error(data.error || `Erreur serveur (${resp.status}) : impossible d’initier le paiement.`);
 
       const p = data.payment;
       state.currentPayment = p;
