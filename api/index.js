@@ -3,9 +3,11 @@
 const handleRequest = require('../server');
 
 module.exports = (req, res) => {
+  req.__origUrl = req.url;
   try {
     const parsed = new URL(req.url || '/', 'http://localhost');
-    let apiPath = parsed.searchParams.get('__apiPath');
+    const allApiPaths = parsed.searchParams.getAll('__apiPath').filter(Boolean);
+    let apiPath = allApiPaths.length ? allApiPaths.join('/') : null;
     if (apiPath === null && req.query && req.query.__apiPath !== undefined) {
       apiPath = Array.isArray(req.query.__apiPath)
         ? req.query.__apiPath.join('/')

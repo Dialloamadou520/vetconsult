@@ -1276,7 +1276,7 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 404, { error: 'Fichier introuvable.' });
   }
 
-  return sendJson(res, 404, { error: 'Endpoint API introuvable.', path: pathname });
+  return sendJson(res, 404, { error: 'Endpoint API introuvable.', path: pathname, raw_url: req.__origUrl || req.url, route_matches: req.headers['x-now-route-matches'] || null });
 }
 
 async function handleRequest(req, res) {
