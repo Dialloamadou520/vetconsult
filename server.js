@@ -1276,13 +1276,23 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 404, { error: 'Fichier introuvable.' });
   }
 
-  return sendJson(res, 404, { error: 'Endpoint API introuvable.', path: pathname, raw_url: req.__origUrl || req.url, route_matches: req.headers['x-now-route-matches'] || null });
+  return sendJson(res, 404, { error: 'Endpoint API introuvable.' });
 }
 
 async function handleRequest(req, res) {
   setSecurityHeaders(res);
   try {
     const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    if (
+      (urlObj.pathname === '/api' || urlObj.pathname === '/api/' || urlObj.pathname === '/api/index' || urlObj.pathname === '/api/index.js') &&
+      urlObj.searchParams.has('__apiPath')
+    ) {
+      const apiPath = urlObj.searchParams.getAll('__apiPath').filter(Boolean).join('/');
+      urlObj.searchParams.delete('__apiPath');
+      if (apiPath) {
+        urlObj.pathname = `/api/${apiPath.replace(/^\/+/, '')}`;
+      }
+    }
     const pathname = urlObj.pathname;
 
     if (pathname.startsWith('/api/')) {
