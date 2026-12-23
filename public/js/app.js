@@ -196,6 +196,7 @@
     el.className = `alert alert-${type}`;
     el.textContent = msg;
     el.hidden = false;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
   }
 
   function setFlowStep(stepNum) {
@@ -446,21 +447,36 @@
     btn.textContent = 'Enregistrement en cours…';
 
     try {
-      const fd = new FormData();
-      fd.append('service_id', state.selectedService.id);
-      fd.append('client_name', $('#req-name').value.trim());
-      fd.append('client_phone', $('#req-phone').value.trim());
-      fd.append('client_location', $('#req-location').value.trim());
-      fd.append('species', $('#req-species').value);
-      fd.append('animal_count', $('#req-count').value || '1');
-      fd.append('topic', $('#req-topic').value);
-      fd.append('urgency_level', state.selectedService.category === 'urgence' ? $('#req-urgency').value : 'normale');
-      fd.append('description', $('#req-description').value.trim());
-      state.selectedFiles.forEach(file => fd.append('media', file, file.name));
+      const payload = {
+        service_id: state.selectedService.id,
+        client_name: $('#req-name').value.trim(),
+        client_phone: $('#req-phone').value.trim(),
+        client_location: $('#req-location').value.trim(),
+        species: $('#req-species').value,
+        animal_count: $('#req-count').value || '1',
+        topic: $('#req-topic').value,
+        urgency_level: state.selectedService.category === 'urgence' ? $('#req-urgency').value : 'normale',
+        description: $('#req-description').value.trim()
+      };
 
-      const resp = await fetch('/api/requests', { method: 'POST', body: fd });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Erreur lors de la création de la demande.');
+      let resp;
+      if (state.selectedFiles.length > 0) {
+        const fd = new FormData();
+        Object.entries(payload).forEach(([k, v]) => fd.append(k, String(v)));
+        state.selectedFiles.forEach(file => fd.append('media', file, file.name));
+        resp = await fetch('/api/requests', { method: 'POST', body: fd });
+      } else {
+        resp = await fetch('/api/requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      const rawText = await resp.text();
+      let data = {};
+      try { data = rawText ? JSON.parse(rawText) : {}; } catch {}
+      if (!resp.ok) throw new Error(data.error || `Erreur serveur (${resp.status}) lors de la création de la demande.`);
 
       state.currentTicketCode = data.ticket_code;
       state.currentAccessToken = data.access_token;

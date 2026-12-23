@@ -18,3 +18,9 @@ module.exports = (req, res) => {
   } catch {}
   return handleRequest(req, res);
 };
+
+module.exports.config = {
+  api: {
+    bodyParser: false
+  }
+};
