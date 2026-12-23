@@ -7,7 +7,7 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index?__apiPath=$1" },
+    { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/admin/", "destination": "/admin.html" }
   ]
