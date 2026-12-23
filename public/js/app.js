@@ -519,8 +519,13 @@
       $('#checkout-demo-controls').hidden = !isDemo;
       $('#checkout-live-controls').hidden = isDemo;
 
-      if (!isDemo && p.checkout_url) {
-        $('#checkout-live-link').href = p.checkout_url;
+      if (!isDemo) {
+        if (p.checkout_url) {
+          $('#checkout-live-link').href = p.checkout_url;
+          $('#checkout-live-link').hidden = false;
+        } else {
+          $('#checkout-live-link').hidden = true;
+        }
         startLivePolling();
       }
 

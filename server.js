@@ -27,7 +27,10 @@ const {
 } = require('./lib/auth');
 
 const {
+  isDexpayConfigured,
   getPaymentMode,
+  getDexpayCheckoutStatus,
+  syncDexpayPaymentStatus,
   initiatePayment,
   verifyWebhookSignature,
   applyPaymentWebhookResult,
@@ -555,6 +558,65 @@ async function handleApi(req, res, urlObj) {
     });
   }
 
+  // Webhook live DexPay (Wave & Orange Money Sénégal)
+  if (method === 'POST' && pathname === '/api/webhooks/dexpay') {
+    const rawBody = await readRawBody(req);
+    let payload = {};
+    try { payload = JSON.parse(rawBody); } catch { return sendJson(res, 400, { error: 'JSON invalide.' }); }
+
+    const reference = cleanString(payload?.data?.reference || payload?.reference || '', 80);
+    if (!reference) {
+      return sendJson(res, 400, { error: 'Référence transaction manquante.' });
+    }
+
+    const paymentRow = db.prepare('SELECT * FROM payments WHERE provider_ref = ?').get(reference);
+    if (!paymentRow) {
+      logWebhook({ provider: 'dexpay', eventId: payload.event || '', providerRef: reference, signatureValid: false, httpStatus: 404, payload });
+      return sendJson(res, 404, { error: 'Transaction introuvable.' });
+    }
+
+    const hasSecret = Boolean(process.env.DEXPAY_WEBHOOK_SECRET || process.env.DEXPAY_SECRET_KEY);
+    const sigHeader = req.headers['x-webhook-signature'] || req.headers['x-dexpay-signature'] || '';
+    let sigValid = false;
+    if (hasSecret && sigHeader) {
+      sigValid = verifyWebhookSignature({ provider: 'dexpay', rawBody, headers: req.headers, isDemo: false });
+      if (!sigValid) {
+        logWebhook({ provider: 'dexpay', eventId: payload.event || '', providerRef: reference, signatureValid: false, httpStatus: 401, payload });
+        return sendJson(res, 401, { error: 'Signature DexPay invalide.' });
+      }
+    }
+
+    // Source de vérité : vérification directe auprès de l'API DexPay
+    const dexStatus = await getDexpayCheckoutStatus(reference);
+    const evt = String(payload.event || '').toLowerCase();
+    let outcome = null;
+    if (dexStatus) {
+      if (dexStatus.paid) outcome = 'confirmed';
+      else if (dexStatus.cancelled) outcome = 'cancelled';
+      else if (dexStatus.failed) outcome = 'failed';
+    } else if (sigValid) {
+      if (evt === 'checkout.completed') outcome = 'confirmed';
+      else if (evt === 'checkout.cancelled') outcome = 'cancelled';
+      else if (evt === 'checkout.failed') outcome = 'failed';
+    }
+
+    if (!outcome) {
+      logWebhook({ provider: 'dexpay', eventId: evt, providerRef: reference, signatureValid: sigValid || Boolean(dexStatus), httpStatus: 200, payload });
+      return sendJson(res, 200, { ok: true, ignored: true });
+    }
+
+    const result = applyPaymentWebhookResult({
+      provider: paymentRow.provider,
+      providerRef: reference,
+      status: outcome,
+      amountPaid: payload.amount !== undefined ? Number(payload.amount) : undefined,
+      eventId: payload.transaction_id || evt || `dexpay_${Date.now()}`,
+      rawPayload: payload,
+      signatureValid: sigValid || Boolean(dexStatus)
+    });
+    return sendJson(res, result.httpStatus, result);
+  }
+
   // Webhook live Wave Sénégal
   if (method === 'POST' && pathname === '/api/webhooks/wave') {
     const rawBody = await readRawBody(req);
@@ -648,8 +710,15 @@ async function handleApi(req, res, urlObj) {
     if (!adminSession && !verifyTicketToken(reqRow, token)) {
       return sendJson(res, 403, { error: 'Accès refusé. Ce ticket est protégé.' });
     }
+    if (reqRow.status === 'awaiting_payment' && isDexpayConfigured()) {
+      const pendingPay = db.prepare("SELECT * FROM payments WHERE request_id = ? AND status = 'pending' ORDER BY id DESC LIMIT 1").get(reqRow.id);
+      if (pendingPay) {
+        await syncDexpayPaymentStatus(pendingPay);
+      }
+    }
+    const freshReq = db.prepare('SELECT * FROM requests WHERE id = ?').get(reqRow.id);
     return sendJson(res, 200, {
-      ticket: buildTicketPayload(reqRow, { includePrivateContact: true, rawToken: token })
+      ticket: buildTicketPayload(freshReq, { includePrivateContact: true, rawToken: token })
     });
   }
 
