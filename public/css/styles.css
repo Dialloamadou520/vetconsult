@@ -751,7 +751,7 @@ svg.icon {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 21, 56, 0.03) 0%, rgba(7, 21, 56, 0.08) 38%, rgba(7, 21, 56, 0.72) 78%, rgba(7, 21, 56, 0.90) 100%);
+    linear-gradient(180deg, rgba(7, 21, 56, 0) 0%, rgba(7, 21, 56, 0.04) 55%, rgba(7, 21, 56, 0.36) 100%);
   pointer-events: none;
 }
 
@@ -769,13 +769,13 @@ svg.icon {
   overflow: hidden;
   min-width: 0;
   max-width: 100%;
-  background: linear-gradient(160deg, rgba(10, 29, 76, 0.82) 0%, rgba(7, 21, 56, 0.86) 100%);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(7, 21, 56, 0.70);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 22px;
   padding: 22px 26px 20px;
-  box-shadow: 0 26px 68px rgba(3, 10, 28, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 52px rgba(3, 10, 28, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .hero-panel::before {
@@ -1349,7 +1349,7 @@ svg.icon {
     padding: 142px 0 18px;
   }
   .hero::before {
-    background: linear-gradient(180deg, rgba(7, 21, 56, 0.02) 0%, rgba(7, 21, 56, 0.10) 122px, rgba(7, 21, 56, 0.92) 195px, #071538 100%);
+    background: linear-gradient(180deg, rgba(7, 21, 56, 0) 0%, rgba(7, 21, 56, 0.04) 138px, rgba(7, 21, 56, 0.62) 205px, rgba(7, 21, 56, 0.88) 100%);
   }
   .hero-grid {
     gap: 8px;
@@ -1358,7 +1358,7 @@ svg.icon {
     order: 2;
     padding: 14px 14px 14px;
     border-radius: 18px;
-    background: rgba(7, 21, 56, 0.92);
+    background: rgba(7, 21, 56, 0.80);
     overflow: hidden;
   }
   .hero-eyebrow {
