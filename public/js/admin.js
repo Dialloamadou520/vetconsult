@@ -76,7 +76,7 @@
     $('#adm-user-name').textContent = user.full_name || user.email;
     $('#adm-mode-indicator').textContent = paymentMode === 'live'
       ? 'Production — API Wave & Orange Money actives'
-      : 'Mode démonstration — Paiements simulés avec webhook HMAC';
+      : 'SEN Urgences Véto — Plateforme officielle';
     switchTab(state.activeTab);
   }
 

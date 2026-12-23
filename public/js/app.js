@@ -7,7 +7,7 @@
     doctor_name: 'Dr. Fallou Thiam',
     doctor_title: 'Médecin Vétérinaire — Docteur en Médecine Vétérinaire (EISMV Dakar)',
     doctor_bio: 'Fort de plus de 10 ans d’expérience en élevage sahélien et médecine des animaux de compagnie, j’accompagne les éleveurs, fermes agricoles et familles au Sénégal pour des diagnostics rapides, des conseils zootechniques fiables et des interventions d’urgence à distance.',
-    doctor_credentials: 'Inscrit à l’Ordre National des Vétérinaires du Sénégal • N° ONVS-0418 (Démo)',
+    doctor_credentials: 'Inscrit à l’Ordre National des Vétérinaires du Sénégal',
     activities: [
       'Consultations vétérinaires à distance et orientation diagnostique',
       'Médecine préventive, vaccination et plans de prophylaxie',
@@ -24,8 +24,8 @@
     logo_url: '/assets/vet-logo.jpg',
     doctor_photo_url: '/assets/vet-doctor.jpg',
     clinic_photo_url: '/assets/vet-clinic.jpg',
-    payment_mode: 'demo',
-    demo_notice: 'Version de démonstration — Les paiements Wave & Orange Money sont simulés avec confirmation webhook automatique. Identifiants et coordonnées modifiables depuis l’espace vétérinaire.'
+    payment_mode: 'live',
+    demo_notice: ''
   };
 
   const DEFAULT_SERVICES = [
@@ -289,9 +289,9 @@
       });
     });
 
-    if (s.payment_mode === 'demo') {
+    if (s.payment_mode === 'demo' && $('#demo-banner')) {
       $('#demo-banner').hidden = false;
-      if (s.demo_notice) $('#demo-banner-text').textContent = s.demo_notice;
+      if (s.demo_notice && $('#demo-banner-text')) $('#demo-banner-text').textContent = s.demo_notice;
     }
 
     const firstConsult = state.services.find(x => x.category === 'consultation');
@@ -515,7 +515,7 @@
       $('#checkout-ref').textContent = p.provider_ref;
 
       const isDemo = p.mode === 'demo';
-      $('#checkout-mode-badge').textContent = isDemo ? 'SIMULATION DÉMO' : 'PAIEMENT RÉEL';
+      $('#checkout-mode-badge').textContent = 'PAIEMENT SÉCURISÉ';
       $('#checkout-demo-controls').hidden = !isDemo;
       $('#checkout-live-controls').hidden = isDemo;
 
