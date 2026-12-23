@@ -739,7 +739,7 @@ svg.icon {
   overflow: hidden;
   background-color: #071538;
   background-image: url('/assets/cabinet-hero.jpg');
-  background-position: center 10%;
+  background-position: center 4%;
   background-size: cover;
   background-repeat: no-repeat;
   padding: 20px 0 32px;
@@ -751,8 +751,7 @@ svg.icon {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(105deg, rgba(7, 21, 56, 0.72) 0%, rgba(7, 21, 56, 0.34) 46%, rgba(7, 21, 56, 0.12) 100%),
-    linear-gradient(180deg, rgba(7, 21, 56, 0.08) 0%, rgba(7, 21, 56, 0.22) 52%, rgba(7, 21, 56, 0.78) 100%);
+    linear-gradient(180deg, rgba(7, 21, 56, 0.03) 0%, rgba(7, 21, 56, 0.08) 38%, rgba(7, 21, 56, 0.72) 78%, rgba(7, 21, 56, 0.90) 100%);
   pointer-events: none;
 }
 
@@ -770,13 +769,13 @@ svg.icon {
   overflow: hidden;
   min-width: 0;
   max-width: 100%;
-  background: linear-gradient(160deg, rgba(10, 29, 76, 0.84) 0%, rgba(7, 21, 56, 0.80) 100%);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 24px;
-  padding: 26px 28px 24px;
-  box-shadow: 0 28px 72px rgba(3, 10, 28, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  background: linear-gradient(160deg, rgba(10, 29, 76, 0.82) 0%, rgba(7, 21, 56, 0.86) 100%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 22px;
+  padding: 22px 26px 20px;
+  box-shadow: 0 26px 68px rgba(3, 10, 28, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .hero-panel::before {
@@ -792,19 +791,50 @@ svg.icon {
 
 @media (min-width: 960px) {
   .hero {
-    padding: 158px 0 46px;
-    min-height: 690px;
+    padding: 270px 0 34px;
+    min-height: 735px;
     display: flex;
     align-items: flex-end;
   }
   .hero-grid {
-    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
-    gap: 32px;
+    grid-template-columns: minmax(0, 1.36fr) minmax(350px, 0.64fr);
+    gap: 24px;
     align-items: end;
   }
+  .hero-visual {
+    max-width: 395px;
+    width: 100%;
+    margin-left: auto;
+  }
   .hero-panel {
-    max-width: 620px;
-    padding: 28px 30px 24px;
+    max-width: 780px;
+    padding: 22px 26px 20px;
+  }
+  .hero-panel .hero-eyebrow {
+    margin-bottom: 10px;
+  }
+  .hero-panel h1 {
+    font-size: clamp(1.65rem, 2.35vw, 2.2rem);
+    max-width: 30ch;
+    margin-bottom: 8px;
+  }
+  .hero-panel .hero-lead {
+    font-size: 0.91rem;
+    line-height: 1.52;
+    max-width: 68ch;
+    margin-bottom: 16px;
+  }
+  .hero-panel .hero-cta-grid {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .hero-panel .hero-cta-card {
+    padding: 13px 14px;
+  }
+  .hero-panel .trust-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
   }
 }
 
@@ -1316,20 +1346,44 @@ svg.icon {
   .hero {
     background-position: center top;
     background-size: 100% auto;
-    padding: 152px 0 22px;
+    padding: 142px 0 18px;
   }
   .hero::before {
-    background: linear-gradient(180deg, rgba(7, 21, 56, 0.04) 0%, rgba(7, 21, 56, 0.14) 125px, rgba(7, 21, 56, 0.92) 205px, #071538 100%);
+    background: linear-gradient(180deg, rgba(7, 21, 56, 0.02) 0%, rgba(7, 21, 56, 0.10) 122px, rgba(7, 21, 56, 0.92) 195px, #071538 100%);
   }
   .hero-grid {
-    gap: 10px;
+    gap: 8px;
   }
   .hero-panel {
     order: 2;
-    padding: 16px 15px 16px;
-    border-radius: 20px;
-    background: rgba(7, 21, 56, 0.90);
+    padding: 14px 14px 14px;
+    border-radius: 18px;
+    background: rgba(7, 21, 56, 0.92);
     overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-size: 0.635rem;
+    gap: 6px;
+    padding: 5px 9px 5px 8px;
+    margin-bottom: 10px;
+    white-space: nowrap;
+  }
+  .hero h1 {
+    font-size: 1.44rem;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero-lead {
+    font-size: 0.81rem;
+    line-height: 1.46;
+    margin-bottom: 12px;
+  }
+  .hero-cta-grid {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .hero-cta-card {
+    padding: 10px 12px;
   }
   .hero-visual {
     order: 1;
@@ -1337,21 +1391,26 @@ svg.icon {
     margin-left: 0;
   }
   .doctor-hero-card {
-    padding: 10px 12px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    padding: 9px 11px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  }
+  .hero-cabinet-kicker {
+    font-size: 0.61rem;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
   }
   .hero-doctor-strip {
-    gap: 11px;
+    gap: 10px;
   }
   .hero-doctor-strip img {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
   }
   .hero-doctor-meta .doc-name {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
   }
   .hero-doctor-meta .doc-role {
     font-size: 0.72rem;
