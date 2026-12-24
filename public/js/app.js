@@ -302,7 +302,7 @@
     if (firstConseil) $('#hero-price-conseil').textContent = fcfa(firstConseil.price_fcfa);
     if (firstUrgence) {
       $('#hero-price-urgence').textContent = fcfa(firstUrgence.price_fcfa);
-      $('#spotlight-urgence-price').textContent = fcfa(firstUrgence.price_fcfa);
+      if ($('#spotlight-urgence-price')) $('#spotlight-urgence-price').textContent = fcfa(firstUrgence.price_fcfa);
     }
   }
 

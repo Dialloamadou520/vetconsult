@@ -129,9 +129,7 @@
             L’expertise d’un <span>médecin vétérinaire</span> accessible à distance
           </h1>
           <p class="hero-lead">
-            Accompagnement clinique et zootechnique pour vos bovins, ovins, caprins, volailles, chiens et chats.
-            Envoyez vos photos ou vidéos, réglez par <strong>Wave</strong> ou <strong>Orange Money</strong>,
-            et obtenez immédiatement votre <strong>ticket électronique sécurisé</strong>.
+            Consultations, conseils d’élevage et urgences 24h/24 pour bovins, ovins, volailles, chiens et chats — paiement <strong>Wave</strong> ou <strong>Orange Money</strong> et <strong>ticket immédiat</strong>.
           </p>
 
           <div class="hero-cta-grid">
@@ -253,13 +251,12 @@
       </div>
     </section>
 
-    <!-- Espèces animales -->
-    <section class="section">
+    <!-- Espèces animales (accès rapide compact) -->
+    <section class="section section-compact">
       <div class="container">
-        <div class="section-head" style="margin-bottom: 28px;">
-          <span class="section-kicker">Toutes espèces</span>
-          <h2>Un suivi adapté à vos animaux et élevages</h2>
-          <p>Sélectionnez une espèce pour démarrer rapidement votre demande de consultation ou de conseil.</p>
+        <div class="section-head" style="margin-bottom: 18px;">
+          <span class="section-kicker">Accès rapide par espèce</span>
+          <h2>Choisissez votre animal pour démarrer</h2>
         </div>
         <div id="species-strip" class="species-strip"></div>
       </div>
@@ -267,14 +264,12 @@
 
     <!-- Prestations & Tarifs -->
     <section id="prestations" class="section section-alt">
+      <span id="urgence" style="position:relative;top:-84px;display:block;height:0;" aria-hidden="true"></span>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" style="margin-bottom: 24px;">
           <span class="section-kicker">Prestations &amp; tarifs</span>
-          <h2>Des services clairs, tarifés en FCFA</h2>
-          <p>
-            Chaque paiement validé déclenche automatiquement la génération de votre ticket électronique unique
-            et débloque l’accès direct au médecin vétérinaire.
-          </p>
+          <h2>Nos 3 formules simples en FCFA</h2>
+          <p>Paiement Wave ou Orange Money → ticket PDF instantané → accès direct au vétérinaire.</p>
         </div>
         <div id="services-grid" class="services-grid">
           <p style="text-align:center;color:var(--text-muted);grid-column:1/-1;">Chargement des prestations…</p>
@@ -282,48 +277,12 @@
       </div>
     </section>
 
-    <!-- Rubrique dédiée Urgence Vétérinaire -->
-    <section id="urgence" class="section">
-      <div class="container">
-        <div class="urgency-spotlight">
-          <div>
-            <span class="urgency-badge">
-              <span class="pulse-dot-white"></span>
-              Rubrique prioritaire 24h/24
-            </span>
-            <h3>URGENCE VÉTÉRINAIRE</h3>
-            <p>
-              Signalez une situation critique directement chez le médecin vétérinaire. Décrivez le problème,
-              transmettez des photos ou vidéos et accédez immédiatement au praticien dès validation du paiement Mobile Money.
-            </p>
-            <div class="urgency-tags">
-              <span>Mise bas difficile</span>
-              <span>Intoxication</span>
-              <span>Blessure grave</span>
-              <span>Mortalité subite</span>
-              <span>Détresse respiratoire</span>
-            </div>
-          </div>
-          <div class="urgency-action-box">
-            <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;font-weight:700;">Tarif urgence fixe</div>
-            <div id="spotlight-urgence-price" class="price-big">5 000 FCFA</div>
-            <button type="button" class="btn btn-urgency-white btn-lg btn-block" data-open-category="urgence">
-              URGENCE VÉTÉRINAIRE
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-            <div style="font-size:0.74rem;margin-top:10px;opacity:0.86;">Prise en charge prioritaire en tête de file</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Parcours automatisé -->
-    <section id="parcours" class="section section-alt">
+    <section id="parcours" class="section section-compact">
       <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">Parcours automatisé</span>
-          <h2>Comment fonctionne votre consultation</h2>
-          <p>Quatre étapes fluides et sécurisées, conçues pour fonctionner parfaitement depuis votre téléphone.</p>
+        <div class="section-head" style="margin-bottom: 24px;">
+          <span class="section-kicker">Comment ça marche</span>
+          <h2>4 étapes simples depuis votre téléphone</h2>
         </div>
         <div class="steps-grid">
           <div class="step-card">
@@ -333,8 +292,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               </div>
             </div>
-            <h4>Choisissez la prestation</h4>
-            <p>Consultation (5 000 FCFA), Conseil zootechnique (3 000 FCFA) ou Urgence vétérinaire (5 000 FCFA).</p>
+            <h4>Choisissez la formule</h4>
+            <p>Consultation, Conseil ou Urgence 24h/24.</p>
           </div>
           <div class="step-card">
             <div class="step-top">
@@ -343,8 +302,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 15-4-4-6 6"/></svg>
               </div>
             </div>
-            <h4>Décrivez &amp; illustrez</h4>
-            <p>Indiquez l’espèce, les symptômes ou questions et joignez vos photos et vidéos en toute confidentialité.</p>
+            <h4>Décrivez le cas</h4>
+            <p>Espèce, symptômes et photos ou vidéos.</p>
           </div>
           <div class="step-card">
             <div class="step-top">
@@ -353,8 +312,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
               </div>
             </div>
-            <h4>Payez par Mobile Money</h4>
-            <p>Règlement direct via Wave Sénégal ou Orange Money avec confirmation automatique par notification sécurisée.</p>
+            <h4>Réglez par Mobile Money</h4>
+            <p>Wave Sénégal ou Orange Money en 1 clic.</p>
           </div>
           <div class="step-card">
             <div class="step-top">
@@ -363,15 +322,15 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
             </div>
-            <h4>Ticket &amp; accès débloqué</h4>
-            <p>Téléchargez votre ticket PDF à usage unique, partagez-le sur WhatsApp et contactez directement le vétérinaire.</p>
+            <h4>Ticket &amp; accès direct</h4>
+            <p>Ticket PDF + WhatsApp direct du Dr. Fallou Thiam.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Présentation du médecin vétérinaire & du cabinet -->
-    <section id="cabinet" class="section">
+    <section id="cabinet" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Votre praticien</span>
@@ -446,26 +405,13 @@
                 </div>
               </div>
             </div>
-
-            <div class="contact-lock-card">
-              <div class="contact-lock-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <div>
-                <strong style="display:block;font-size:0.9rem;color:var(--emerald-950);margin-bottom:3px;">Ligne directe du vétérinaire sécurisée</strong>
-                <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);line-height:1.5;">
-                  Afin d’assurer une prise en charge rigoureuse et prioritaire, le numéro de téléphone et le WhatsApp direct du praticien sont
-                  <strong>débloqués automatiquement sur votre ticket électronique</strong> dès confirmation du paiement.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Retrouver mon ticket -->
-    <section id="mon-ticket" class="section section-alt">
+    <section id="mon-ticket" class="section section-compact">
       <div class="container">
         <div class="section-head" style="margin-bottom:26px;">
           <span class="section-kicker">Suivi &amp; ordonnances</span>
