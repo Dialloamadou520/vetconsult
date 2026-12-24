@@ -23,7 +23,7 @@
     public_email: 'contact@terangavet.sn',
     logo_url: '/assets/vet-logo.jpg?v=suv2',
     doctor_photo_url: '/assets/vet-doctor.jpg',
-    clinic_photo_url: '/assets/vet-clinic.jpg',
+    clinic_photo_url: '/assets/cabinet-hero.jpg',
     payment_mode: 'live',
     demo_notice: ''
   };
