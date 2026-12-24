@@ -41,6 +41,13 @@ const {
 const { generateTicketPdf, generatePrescriptionPdf } = require('./lib/pdf');
 const { parseMultipart } = require('./lib/multipart');
 const {
+  isSupabaseConfigured,
+  syncFromSupabase,
+  pushTablesToSupabase,
+  deleteFromSupabase,
+  uploadToSupabaseStorage
+} = require('./lib/supabase');
+const {
   generateCode,
   generateToken,
   sha256,
@@ -321,7 +328,16 @@ async function handleApi(req, res, urlObj) {
 
   // --- PUBLIC ---
   if (method === 'GET' && pathname === '/api/health') {
-    return sendJson(res, 200, { status: 'ok', time: nowIso(), payment_mode: getPaymentMode() });
+    return sendJson(res, 200, {
+      status: 'ok',
+      time: nowIso(),
+      payment_mode: getPaymentMode(),
+      database: isSupabaseConfigured() ? 'supabase' : 'sqlite'
+    });
+  }
+
+  if (!pathname.startsWith('/api/brand-uploads/')) {
+    await syncFromSupabase({ force: method !== 'GET' });
   }
 
   if (method === 'GET' && pathname === '/api/public/bootstrap') {
@@ -443,6 +459,7 @@ async function handleApi(req, res, urlObj) {
       `).run(requestId, storedName, vf.filename.slice(0, 180), vf.mime, vf.buffer.length, vf.type, now);
     }
 
+    await pushTablesToSupabase(['requests', 'request_media', 'messages']);
     return sendJson(res, 201, {
       ticket_code: ticketCode,
       access_token: rawAccessToken,
@@ -484,6 +501,7 @@ async function handleApi(req, res, urlObj) {
         payerPhone,
         baseUrl: getBaseUrl(req)
       });
+      await pushTablesToSupabase(['payments']);
       return sendJson(res, 201, { payment });
     } catch (err) {
       return sendJson(res, 502, { error: err.message || 'Impossible d’initier le paiement.' });
@@ -550,6 +568,7 @@ async function handleApi(req, res, urlObj) {
     }
 
     const updatedReq = db.prepare('SELECT * FROM requests WHERE id = ?').get(reqRow.id);
+    await pushTablesToSupabase(['payments', 'requests', 'messages']);
     return sendJson(res, 200, {
       ok: true,
       outcome,
@@ -614,6 +633,7 @@ async function handleApi(req, res, urlObj) {
       rawPayload: payload,
       signatureValid: sigValid || Boolean(dexStatus)
     });
+    await pushTablesToSupabase(['payments', 'requests', 'messages']);
     return sendJson(res, result.httpStatus, result);
   }
 
@@ -713,7 +733,8 @@ async function handleApi(req, res, urlObj) {
     if (reqRow.status === 'awaiting_payment' && isDexpayConfigured()) {
       const pendingPay = db.prepare("SELECT * FROM payments WHERE request_id = ? AND status = 'pending' ORDER BY id DESC LIMIT 1").get(reqRow.id);
       if (pendingPay) {
-        await syncDexpayPaymentStatus(pendingPay);
+        const synced = await syncDexpayPaymentStatus(pendingPay);
+        if (synced) await pushTablesToSupabase(['payments', 'requests', 'messages']);
       }
     }
     const freshReq = db.prepare('SELECT * FROM requests WHERE id = ?').get(reqRow.id);
@@ -761,6 +782,7 @@ async function handleApi(req, res, urlObj) {
       VALUES (?, 'system', 'Contrôle de validité', ?, ?)
     `).run(reqRow.id, `Ticket ${reqRow.ticket_code} activé à usage unique. La prise en charge avec le vétérinaire est ouverte.`, now);
 
+    await pushTablesToSupabase(['requests', 'messages']);
     return sendJson(res, 200, {
       already_used: false,
       message: 'Ticket activé avec succès ! Le contact direct du vétérinaire est prêt.',
@@ -795,6 +817,7 @@ async function handleApi(req, res, urlObj) {
     `).run(reqRow.id, reqRow.client_name, text, now);
     db.prepare('UPDATE requests SET updated_at = ? WHERE id = ?').run(now, reqRow.id);
     const fresh = db.prepare('SELECT * FROM requests WHERE id = ?').get(reqRow.id);
+    await pushTablesToSupabase(['messages', 'requests']);
     return sendJson(res, 201, {
       ticket: buildTicketPayload(fresh, { includePrivateContact: true, rawToken: token })
     });
@@ -1029,6 +1052,7 @@ async function handleApi(req, res, urlObj) {
         `).run(newStatus, vetNotes, markUsed, usedAt, nowIso(), id);
 
         const fresh = db.prepare('SELECT * FROM requests WHERE id = ?').get(id);
+        await pushTablesToSupabase(['requests']);
         return sendJson(res, 200, {
           request: { id: fresh.id, vet_notes: fresh.vet_notes, ...buildTicketPayload(fresh, { includePrivateContact: true }) }
         });
@@ -1061,6 +1085,7 @@ async function handleApi(req, res, urlObj) {
       `).run(now, now, id);
 
       const fresh = db.prepare('SELECT * FROM requests WHERE id = ?').get(id);
+      await pushTablesToSupabase(['messages', 'requests']);
       return sendJson(res, 201, {
         request: { id: fresh.id, vet_notes: fresh.vet_notes, ...buildTicketPayload(fresh, { includePrivateContact: true }) }
       });
@@ -1099,6 +1124,7 @@ async function handleApi(req, res, urlObj) {
       `).run(id, `Une nouvelle ordonnance vétérinaire (${prescCode}) a été émise par ${settings.doctor_name || session.full_name}. Elle est disponible au téléchargement en PDF dans votre espace.`, now);
 
       const fresh = db.prepare('SELECT * FROM requests WHERE id = ?').get(id);
+      await pushTablesToSupabase(['prescriptions', 'messages', 'requests']);
       return sendJson(res, 201, {
         prescription_code: prescCode,
         pdf_url: `/api/prescriptions/${encodeURIComponent(prescCode)}/pdf`,
@@ -1164,6 +1190,7 @@ async function handleApi(req, res, urlObj) {
         nowIso()
       );
       const created = db.prepare('SELECT * FROM services WHERE id = ?').get(Number(resIns.lastInsertRowid));
+      await pushTablesToSupabase(['services']);
       return sendJson(res, 201, { service: formatServiceRow(created) });
     }
 
@@ -1203,11 +1230,13 @@ async function handleApi(req, res, urlObj) {
           id
         );
         const updated = db.prepare('SELECT * FROM services WHERE id = ?').get(id);
+        await pushTablesToSupabase(['services']);
         return sendJson(res, 200, { service: formatServiceRow(updated) });
       }
 
       if (method === 'DELETE') {
         db.prepare('DELETE FROM services WHERE id = ?').run(id);
+        await deleteFromSupabase('services', 'id', id);
         return sendJson(res, 200, { ok: true });
       }
     }
@@ -1235,9 +1264,9 @@ async function handleApi(req, res, urlObj) {
         if (body[k] !== undefined) setSetting(k, cleanString(body[k], 1500));
       }
       if (body.tiktok_url !== undefined) setSetting('tiktok_url', sanitizeUrl(body.tiktok_url));
-      if (body.logo_url !== undefined) setSetting('logo_url', sanitizeUrl(body.logo_url) || '/assets/vet-logo.jpg');
+      if (body.logo_url !== undefined) setSetting('logo_url', sanitizeUrl(body.logo_url) || '/assets/vet-logo.jpg?v=suv2');
       if (body.doctor_photo_url !== undefined) setSetting('doctor_photo_url', sanitizeUrl(body.doctor_photo_url) || '/assets/vet-doctor.jpg');
-      if (body.clinic_photo_url !== undefined) setSetting('clinic_photo_url', sanitizeUrl(body.clinic_photo_url) || '/assets/vet-clinic.jpg');
+      if (body.clinic_photo_url !== undefined) setSetting('clinic_photo_url', sanitizeUrl(body.clinic_photo_url) || '/assets/cabinet-hero.jpg');
       if (Array.isArray(body.activities)) {
         setSetting('activities', JSON.stringify(body.activities.map(a => cleanString(a, 240)).filter(Boolean)));
       }
@@ -1247,6 +1276,7 @@ async function handleApi(req, res, urlObj) {
       if (body.doctor_name !== undefined && cleanString(body.doctor_name, 120)) {
         db.prepare('UPDATE users SET full_name = ? WHERE id = ?').run(cleanString(body.doctor_name, 120), adminSession.user_id);
       }
+      await pushTablesToSupabase(['settings', 'users']);
       return sendJson(res, 200, { ok: true, settings: getAllSettings() });
     }
 
@@ -1262,9 +1292,13 @@ async function handleApi(req, res, urlObj) {
         return sendJson(res, 400, { error: 'Format image requis (JPG, PNG, WEBP).' });
       }
       const filename = `${slot}-${Date.now()}${detected.ext}`;
-      fs.writeFileSync(path.join(BRAND_UPLOADS_DIR, filename), file.buffer);
-      const publicUrl = IS_VERCEL ? `/api/brand-uploads/${filename}` : `/assets/uploads/${filename}`;
+      let publicUrl = await uploadToSupabaseStorage(`brand/${filename}`, file.buffer, file.mimeType || 'image/jpeg');
+      if (!publicUrl) {
+        fs.writeFileSync(path.join(BRAND_UPLOADS_DIR, filename), file.buffer);
+        publicUrl = IS_VERCEL ? `/api/brand-uploads/${filename}` : `/assets/uploads/${filename}`;
+      }
       setSetting(slot, publicUrl);
+      await pushTablesToSupabase(['settings']);
       return sendJson(res, 201, { url: publicUrl, slot });
     }
   }
