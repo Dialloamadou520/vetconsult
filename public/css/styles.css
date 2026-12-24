@@ -1,11 +1,11 @@
 :root {
   /* Palette officielle SEN Urgences Véto — Rouge Clinique Officiel, Blanc Pur, Accents Sombres */
-  --emerald-950: #2b0709;
-  --emerald-900: #4c0a0e;
-  --emerald-800: #7f1117;
-  --emerald-700: #a8161d;
-  --emerald-600: #c81b23;
-  --emerald-500: #e0242c;
+  --emerald-950: #8c0a0f;
+  --emerald-900: #a80e14;
+  --emerald-800: #c41218;
+  --emerald-700: #d9161d;
+  --emerald-600: #e61920;
+  --emerald-500: #f21f24;
   --emerald-200: #fecaca;
   --emerald-100: #fee2e2;
   --emerald-50: #fff5f5;
@@ -18,8 +18,8 @@
 
   --danger-800: #881212;
   --danger-700: #b01616;
-  --danger-600: #d61f1f;
-  --danger-500: #ef2323;
+  --danger-600: #f21f24;
+  --danger-500: #f42c2a;
   --danger-100: #fee2e2;
   --danger-50: #fff5f5;
 
@@ -42,10 +42,10 @@
   --border: #efe4e4;
   --border-strong: #dfcaca;
 
-  --shadow-xs: 0 1px 2px rgba(43, 7, 9, 0.04);
-  --shadow-sm: 0 2px 6px rgba(43, 7, 9, 0.04), 0 10px 24px rgba(43, 7, 9, 0.05);
-  --shadow-md: 0 6px 16px rgba(43, 7, 9, 0.06), 0 20px 42px rgba(43, 7, 9, 0.09);
-  --shadow-lg: 0 10px 24px rgba(43, 7, 9, 0.08), 0 32px 68px rgba(43, 7, 9, 0.14);
+  --shadow-xs: 0 1px 2px rgba(163, 13, 18, 0.04);
+  --shadow-sm: 0 2px 6px rgba(163, 13, 18, 0.04), 0 10px 24px rgba(163, 13, 18, 0.05);
+  --shadow-md: 0 6px 16px rgba(163, 13, 18, 0.06), 0 20px 42px rgba(163, 13, 18, 0.09);
+  --shadow-lg: 0 10px 24px rgba(163, 13, 18, 0.08), 0 32px 68px rgba(163, 13, 18, 0.14);
 
   --radius-xs: 8px;
   --radius-sm: 11px;
@@ -220,7 +220,7 @@ svg.icon {
 }
 
 .site-header.scrolled {
-  box-shadow: 0 4px 20px rgba(43, 7, 9, 0.06);
+  box-shadow: 0 4px 20px rgba(163, 13, 18, 0.06);
 }
 
 .header-inner {
@@ -290,7 +290,7 @@ svg.icon {
   background: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  box-shadow: inset 0 1px 2px rgba(43, 7, 9, 0.03);
+  box-shadow: inset 0 1px 2px rgba(163, 13, 18, 0.03);
 }
 
 .header-nav .nav-link {
@@ -316,7 +316,7 @@ svg.icon {
   background: #ffffff;
   color: var(--emerald-900);
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(43, 7, 9, 0.08);
+  box-shadow: 0 2px 8px rgba(163, 13, 18, 0.08);
 }
 
 .header-nav .nav-link.nav-urgent {
@@ -460,7 +460,7 @@ svg.icon {
   z-index: 90;
   width: min(88vw, 350px);
   background: #ffffff;
-  box-shadow: -16px 0 44px rgba(43, 7, 9, 0.18);
+  box-shadow: -16px 0 44px rgba(163, 13, 18, 0.18);
   display: flex;
   flex-direction: column;
   animation: drawerSlideIn 0.24s var(--ease);
@@ -737,7 +737,7 @@ svg.icon {
 .hero {
   position: relative;
   overflow: hidden;
-  background-color: #2b0709;
+  background-color: #b81016;
   background-image: url('/assets/cabinet-hero.jpg');
   background-position: center 4%;
   background-size: cover;
@@ -751,7 +751,7 @@ svg.icon {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(43, 7, 9, 0) 0%, rgba(43, 7, 9, 0.04) 55%, rgba(43, 7, 9, 0.36) 100%);
+    linear-gradient(180deg, rgba(163, 13, 18, 0) 0%, rgba(163, 13, 18, 0.04) 55%, rgba(140, 10, 15, 0.32) 100%);
   pointer-events: none;
 }
 
@@ -769,7 +769,7 @@ svg.icon {
   overflow: hidden;
   min-width: 0;
   max-width: 100%;
-  background: rgba(43, 7, 9, 0.70);
+  background: rgba(176, 14, 20, 0.80);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -785,7 +785,7 @@ svg.icon {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #e0242c 0%, #fecaca 50%, #ef2323 100%);
+  background: linear-gradient(90deg, #f21f24 0%, #fecaca 50%, #f42c2a 100%);
   opacity: 0.95;
 }
 
@@ -1017,14 +1017,14 @@ svg.icon {
 
 /* Primary Consultation Card — Official Clinic Red (SEN Urgences Véto) */
 .cta-consult {
-  background: linear-gradient(145deg, #d61f1f 0%, #99131a 100%);
+  background: linear-gradient(145deg, #f21f24 0%, #c41218 100%);
   border-color: rgba(254, 202, 202, 0.36);
   color: #ffffff;
-  box-shadow: 0 12px 28px rgba(43, 7, 9, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  box-shadow: 0 12px 28px rgba(163, 13, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 .cta-consult:hover {
-  background: linear-gradient(145deg, #e0242c 0%, #a8161d 100%);
-  box-shadow: 0 18px 36px rgba(43, 7, 9, 0.40);
+  background: linear-gradient(145deg, #f21f24 0%, #d9161d 100%);
+  box-shadow: 0 18px 36px rgba(163, 13, 18, 0.40);
 }
 .cta-consult .cta-icon-pill {
   background: rgba(255, 255, 255, 0.16);
@@ -1259,7 +1259,7 @@ svg.icon {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #c81b23 0%, #d61f1f 100%);
+  background: linear-gradient(90deg, #e61920 0%, #f21f24 100%);
 }
 
 .hero-doctor-strip {
@@ -1276,7 +1276,7 @@ svg.icon {
   object-position: center 15%;
   flex-shrink: 0;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 0 0 2px rgba(200, 27, 35, 0.35), 0 8px 20px rgba(43, 7, 9, 0.22);
+  box-shadow: 0 0 0 2px rgba(200, 27, 35, 0.35), 0 8px 20px rgba(163, 13, 18, 0.22);
 }
 
 .hero-doctor-meta {
@@ -1349,7 +1349,7 @@ svg.icon {
     padding: 142px 0 18px;
   }
   .hero::before {
-    background: linear-gradient(180deg, rgba(43, 7, 9, 0) 0%, rgba(43, 7, 9, 0.04) 138px, rgba(43, 7, 9, 0.62) 205px, rgba(43, 7, 9, 0.88) 100%);
+    background: linear-gradient(180deg, rgba(163, 13, 18, 0) 0%, rgba(163, 13, 18, 0.04) 138px, rgba(163, 13, 18, 0.56) 205px, rgba(163, 13, 18, 0.90) 100%);
   }
   .hero-grid {
     gap: 8px;
@@ -1358,7 +1358,7 @@ svg.icon {
     order: 2;
     padding: 14px 14px 14px;
     border-radius: 18px;
-    background: rgba(43, 7, 9, 0.80);
+    background: rgba(176, 14, 20, 0.86);
     overflow: hidden;
   }
   .hero-eyebrow {
@@ -1473,7 +1473,7 @@ svg.icon {
 
 /* ==================== RUBAN DE RÉASSURANCE ==================== */
 .trust-strip {
-  background: linear-gradient(135deg, #2b0709 0%, #5c0c11 55%, #3d080c 100%);
+  background: linear-gradient(135deg, #b81016 0%, #d9161d 55%, #a30d12 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #ffffff;
 }
@@ -2131,7 +2131,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(43, 7, 9, 0.82);
+  background: rgba(163, 13, 18, 0.82);
   color: #fff;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
@@ -2964,7 +2964,7 @@ textarea.form-control {
   -webkit-backdrop-filter: saturate(180%) blur(18px);
   border: 1px solid rgba(15, 31, 23, 0.10);
   border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(43, 7, 9, 0.16);
+  box-shadow: 0 12px 32px rgba(163, 13, 18, 0.16);
 }
 
 .mobile-quick-bar button {
@@ -3178,7 +3178,7 @@ textarea.form-control {
 /* ==================== FOOTER ==================== */
 .site-footer {
   position: relative;
-  background: linear-gradient(180deg, #2b0709 0%, #190405 100%);
+  background: linear-gradient(180deg, #b81016 0%, #7a090d 100%);
   color: #f3dada;
   padding: 46px 0 26px;
   border-top: 2px solid rgba(224, 36, 44, 0.40);
