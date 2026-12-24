@@ -21,7 +21,7 @@
     tiktok_url: 'https://www.tiktok.com/@terangavet.sn',
     tiktok_handle: '@terangavet.sn',
     public_email: 'contact@terangavet.sn',
-    logo_url: '/assets/vet-logo.jpg',
+    logo_url: '/assets/vet-logo.jpg?v=suv2',
     doctor_photo_url: '/assets/vet-doctor.jpg',
     clinic_photo_url: '/assets/vet-clinic.jpg',
     payment_mode: 'live',
