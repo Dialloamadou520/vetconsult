@@ -1244,6 +1244,9 @@ async function handleApi(req, res, urlObj) {
       if (Array.isArray(body.specialties)) {
         setSetting('specialties', JSON.stringify(body.specialties.map(sp => cleanString(sp, 60)).filter(Boolean)));
       }
+      if (body.doctor_name !== undefined && cleanString(body.doctor_name, 120)) {
+        db.prepare('UPDATE users SET full_name = ? WHERE id = ?').run(cleanString(body.doctor_name, 120), adminSession.user_id);
+      }
       return sendJson(res, 200, { ok: true, settings: getAllSettings() });
     }
 

@@ -217,7 +217,7 @@
   }
 
   async function loadBootstrap() {
-    const resp = await fetch('/api/public/bootstrap');
+    const resp = await fetch(`/api/public/bootstrap?_t=${Date.now()}`, { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     if (data.settings) state.settings = data.settings;
@@ -228,11 +228,25 @@
     renderServices();
   }
 
+  // Synchronisation en direct si l'admin modifie le profil dans un autre onglet
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'tvt_settings_updated') {
+      loadBootstrap().catch(() => {});
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      loadBootstrap().catch(() => {});
+    }
+  });
+
   function renderBranding() {
     const s = state.settings;
     if (!s) return;
 
     document.title = `${s.clinic_name} — Consultation Vétérinaire en Ligne`;
+    const favicon = document.querySelector('link[rel="icon"]');
+    if (favicon && s.logo_url) favicon.href = s.logo_url;
     $('#header-logo').src = s.logo_url;
     if ($('#drawer-logo')) $('#drawer-logo').src = s.logo_url;
     $('#footer-logo').src = s.logo_url;
@@ -240,6 +254,15 @@
     if ($('#drawer-clinic-name')) $('#drawer-clinic-name').textContent = s.clinic_name;
     $('#header-clinic-sub').textContent = s.clinic_tagline || 'Consultation vétérinaire en ligne';
     if ($('#drawer-tiktok-link')) $('#drawer-tiktok-link').href = s.tiktok_url || 'https://www.tiktok.com';
+    const heroKicker = document.querySelector('.hero-cabinet-kicker');
+    if (heroKicker) {
+      const city = (s.location || 'Saint-Louis').split(',')[0].trim();
+      heroKicker.textContent = `${s.clinic_name} • ${city}`;
+    }
+    const heroEl = document.querySelector('.hero');
+    if (heroEl && s.clinic_photo_url) {
+      heroEl.style.backgroundImage = `url('${s.clinic_photo_url}')`;
+    }
     $('#hero-doctor-photo').src = s.doctor_photo_url;
     $('#hero-doctor-name').textContent = s.doctor_name;
     $('#hero-doctor-title').textContent = s.doctor_title;

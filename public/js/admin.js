@@ -814,13 +814,15 @@
     $('#settings-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       try {
+        const newClinic = $('#st-clinic').value.trim();
+        const newDoctor = $('#st-doctor').value.trim();
         await api('/api/admin/settings', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            clinic_name: $('#st-clinic').value.trim(),
+            clinic_name: newClinic,
             clinic_tagline: $('#st-tagline').value.trim(),
-            doctor_name: $('#st-doctor').value.trim(),
+            doctor_name: newDoctor,
             doctor_title: $('#st-title').value.trim(),
             doctor_credentials: $('#st-credentials').value.trim(),
             doctor_bio: $('#st-bio').value.trim(),
@@ -835,7 +837,10 @@
             specialties: $('#st-species').value.split(',').map(x => x.trim()).filter(Boolean)
           })
         });
-        toast('Paramètres du cabinet enregistrés avec succès.');
+        if (newClinic) $('#adm-brand-name').textContent = newClinic;
+        if (newDoctor) $('#adm-user-name').textContent = newDoctor;
+        try { localStorage.setItem('tvt_settings_updated', String(Date.now())); } catch {}
+        toast('Profil mis à jour et appliqué en direct sur le site.');
       } catch (err) { toast(err.message, 'error'); }
     });
 
@@ -848,12 +853,14 @@
         fd.append('image', file, file.name);
         try {
           const res = await api('/api/admin/settings/upload', { method: 'POST', body: fd });
-          toast('Image mise à jour avec succès.');
+          const bustUrl = `${res.url}${res.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
+          toast('Image mise à jour et appliquée sur le site.');
           if (res.slot === 'logo_url') {
-            $('#prev-logo').src = res.url;
-            $('#adm-brand-logo').src = res.url;
-          } else if (res.slot === 'doctor_photo_url') $('#prev-doctor').src = res.url;
-          else if (res.slot === 'clinic_photo_url') $('#prev-clinic').src = res.url;
+            $('#prev-logo').src = bustUrl;
+            $('#adm-brand-logo').src = bustUrl;
+          } else if (res.slot === 'doctor_photo_url') $('#prev-doctor').src = bustUrl;
+          else if (res.slot === 'clinic_photo_url') $('#prev-clinic').src = bustUrl;
+          try { localStorage.setItem('tvt_settings_updated', String(Date.now())); } catch {}
         } catch (err) { toast(err.message, 'error'); }
       });
     });
