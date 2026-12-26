@@ -28,6 +28,7 @@ const {
 
 const {
   isDexpayConfigured,
+  isDexpaySandbox,
   getPaymentMode,
   getDexpayCheckoutStatus,
   syncDexpayPaymentStatus,
@@ -333,6 +334,7 @@ async function handleApi(req, res, urlObj) {
       status: 'ok',
       time: nowIso(),
       payment_mode: getPaymentMode(),
+      dexpay_env: isDexpayConfigured() ? (isDexpaySandbox() ? 'sandbox' : 'production') : 'none',
       database: isSupabaseConfigured() ? 'supabase' : 'sqlite',
       supabase_key_type: getSupabaseKeyType()
     });
