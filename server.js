@@ -42,6 +42,7 @@ const { generateTicketPdf, generatePrescriptionPdf } = require('./lib/pdf');
 const { parseMultipart } = require('./lib/multipart');
 const {
   isSupabaseConfigured,
+  getSupabaseKeyType,
   syncFromSupabase,
   pushTablesToSupabase,
   deleteFromSupabase,
@@ -332,12 +333,14 @@ async function handleApi(req, res, urlObj) {
       status: 'ok',
       time: nowIso(),
       payment_mode: getPaymentMode(),
-      database: isSupabaseConfigured() ? 'supabase' : 'sqlite'
+      database: isSupabaseConfigured() ? 'supabase' : 'sqlite',
+      supabase_key_type: getSupabaseKeyType()
     });
   }
 
   if (!pathname.startsWith('/api/brand-uploads/')) {
-    await syncFromSupabase({ force: method !== 'GET' });
+    const forceSync = method !== 'GET' || pathname.startsWith('/api/admin/') || pathname === '/api/public/bootstrap';
+    await syncFromSupabase({ force: forceSync });
   }
 
   if (method === 'GET' && pathname === '/api/public/bootstrap') {

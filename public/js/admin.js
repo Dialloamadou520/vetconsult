@@ -54,7 +54,7 @@
   };
 
   async function api(url, opts = {}) {
-    const resp = await fetch(url, opts);
+    const resp = await fetch(url, { cache: 'no-store', ...opts });
     if (resp.status === 401 && !url.includes('/login')) {
       showLogin();
       throw new Error('Session expirée.');
