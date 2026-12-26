@@ -540,38 +540,38 @@
             </div>
           </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="req-species">Espèce animale *</label>
-              <select id="req-species" name="species" class="form-control" required>
-                <option value="">Sélectionner…</option>
-                <option value="Bovins">Bovins (vaches, taureaux, veaux)</option>
-                <option value="Ovins">Ovins (moutons, brebis, agneaux)</option>
-                <option value="Caprins">Caprins (chèvres, boucs)</option>
-                <option value="Volailles">Volailles (poulets, pondeuses, dindes)</option>
-                <option value="Chiens">Chiens</option>
-                <option value="Chats">Chats</option>
-                <option value="Équins">Équins (chevaux, ânes)</option>
-                <option value="Porcins">Porcins</option>
-                <option value="Lapins">Lapins</option>
-                <option value="Autre">Autre espèce</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="req-location">Localité / Région</label>
-              <input id="req-location" name="client_location" class="form-control" type="text" placeholder="Ex : Saint-Louis, Louga, Thiès, Richard-Toll…" />
-            </div>
+          <div class="form-group">
+            <label for="req-species">Espèce animale *</label>
+            <div id="req-species-picker" class="form-species-grid" role="radiogroup" aria-label="Choisir une espèce animale"></div>
+            <select id="req-species" name="species" class="form-control form-species-select" required>
+              <option value="">Ou choisir une autre espèce…</option>
+              <option value="Bovins">Bovins (vaches, taureaux, veaux)</option>
+              <option value="Ovins">Ovins (moutons, brebis, agneaux)</option>
+              <option value="Caprins">Caprins (chèvres, boucs)</option>
+              <option value="Volailles">Volailles (poulets, pondeuses, dindes)</option>
+              <option value="Chiens">Chiens</option>
+              <option value="Chats">Chats</option>
+              <option value="Équins">Équins (chevaux, ânes)</option>
+              <option value="Porcins">Porcins</option>
+              <option value="Lapins">Lapins</option>
+              <option value="Autre">Autre espèce</option>
+            </select>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="req-topic">Sujet / Domaine</label>
-              <select id="req-topic" name="topic" class="form-control"></select>
+              <label for="req-location">Localité / Région</label>
+              <input id="req-location" name="client_location" class="form-control" type="text" placeholder="Ex : Saint-Louis, Louga, Thiès, Richard-Toll…" />
             </div>
             <div class="form-group">
               <label for="req-count">Nombre d’animaux concernés</label>
               <input id="req-count" name="animal_count" class="form-control tabular" type="number" min="1" max="50000" value="1" />
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="req-topic">Sujet / Domaine</label>
+            <select id="req-topic" name="topic" class="form-control"></select>
           </div>
 
           <div id="urgency-level-group" class="form-group" hidden>

@@ -316,10 +316,11 @@
         const svc = state.services.find(x => x.category === 'consultation') || state.services[0];
         if (!svc) return;
         openRequestModal(svc);
-        const sel = $('#req-species');
-        if (sel) sel.value = btn.dataset.pickSpecies;
+        selectFormSpecies(btn.dataset.pickSpecies);
       });
     });
+
+    renderFormSpeciesPicker(speciesList);
 
     if (s.payment_mode === 'demo' && $('#demo-banner')) {
       $('#demo-banner').hidden = false;
@@ -392,6 +393,48 @@
     document.body.style.overflow = '';
   }
 
+  function selectFormSpecies(value) {
+    const sel = $('#req-species');
+    if (sel) sel.value = value || '';
+    $$('#req-species-picker .form-species-opt').forEach(btn => {
+      const active = btn.dataset.formSpecies === value;
+      btn.classList.toggle('is-selected', active);
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
+    });
+  }
+
+  function renderFormSpeciesPicker(speciesList) {
+    const picker = $('#req-species-picker');
+    if (!picker) return;
+    const list = (Array.isArray(speciesList) && speciesList.length)
+      ? speciesList.slice(0, 6)
+      : ['Bovins', 'Ovins', 'Caprins', 'Volailles', 'Chiens', 'Chats'];
+    const current = $('#req-species')?.value || '';
+    picker.innerHTML = list.map(sp => {
+      const meta = SPECIES_META[sp];
+      const active = sp === current;
+      const thumb = meta?.photo
+        ? `<img src="${esc(meta.photo)}" alt="${esc(sp)}" loading="lazy" />`
+        : `<span class="form-species-fallback">${SPECIES_SVG[sp] || ICONS.paw}</span>`;
+      return `
+        <button type="button" class="form-species-opt${active ? ' is-selected' : ''}" role="radio" aria-checked="${active ? 'true' : 'false'}" data-form-species="${esc(sp)}">
+          <span class="form-species-thumb">${thumb}<span class="form-species-check" aria-hidden="true">${ICONS.check}</span></span>
+          <span class="form-species-name">${esc(sp)}</span>
+        </button>
+      `;
+    }).join('');
+    $$('.form-species-opt', picker).forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectFormSpecies(btn.dataset.formSpecies);
+      });
+    });
+    const sel = $('#req-species');
+    if (sel && !sel.dataset.pickerBound) {
+      sel.dataset.pickerBound = '1';
+      sel.addEventListener('change', () => selectFormSpecies(sel.value));
+    }
+  }
+
   function openRequestModal(service) {
     state.selectedService = service;
     state.selectedFiles = [];
@@ -417,6 +460,7 @@
     $('#req-topic').innerHTML = topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
 
     $('#urgency-level-group').hidden = !isUrgence;
+    selectFormSpecies($('#req-species')?.value || '');
     renderFilePreviews();
     setAlert($('#flow-alert'), '');
     setFlowStep(1);
