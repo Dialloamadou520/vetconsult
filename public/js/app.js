@@ -114,12 +114,12 @@
   };
 
   const SPECIES_META = {
-    Bovins: { sub: 'Élevage lait & viande', code: 'BV' },
-    Ovins: { sub: 'Moutons & agneaux', code: 'OV' },
-    Caprins: { sub: 'Chèvres & boucs', code: 'CP' },
-    Volailles: { sub: 'Chair & ponte', code: 'VL' },
-    Chiens: { sub: 'Animaux compagnie', code: 'CH' },
-    Chats: { sub: 'Félins domestiques', code: 'CT' }
+    Bovins: { sub: 'Élevage lait & viande', code: 'BV', photo: '/assets/species/bovins.jpg' },
+    Ovins: { sub: 'Moutons & agneaux', code: 'OV', photo: '/assets/species/ovins.jpg' },
+    Caprins: { sub: 'Chèvres & boucs', code: 'CP', photo: '/assets/species/caprins.jpg' },
+    Volailles: { sub: 'Chair & ponte', code: 'VL', photo: '/assets/species/volailles.jpg' },
+    Chiens: { sub: 'Animaux compagnie', code: 'CH', photo: '/assets/species/chiens.jpg' },
+    Chats: { sub: 'Félins domestiques', code: 'CT', photo: '/assets/species/chats.jpg' }
   };
 
   const SPECIES_SVG = {
@@ -295,13 +295,21 @@
     const speciesList = (Array.isArray(s.specialties) && s.specialties.length)
       ? s.specialties.slice(0, 6)
       : ['Bovins', 'Ovins', 'Caprins', 'Volailles', 'Chiens', 'Chats'];
-    $('#species-strip').innerHTML = speciesList.map(sp => `
-      <button type="button" class="species-chip" data-pick-species="${esc(sp)}">
-        <div class="species-icon-wrap" aria-hidden="true">${SPECIES_SVG[sp] || ICONS.paw}</div>
-        <div class="species-label">${esc(sp)}</div>
-        <div class="species-sub">${esc(SPECIES_META[sp]?.sub || 'Consultation')}</div>
+    $('#species-strip').innerHTML = speciesList.map(sp => {
+      const meta = SPECIES_META[sp];
+      const mediaHtml = meta?.photo
+        ? `<div class="species-photo-wrap"><img class="species-photo" src="${esc(meta.photo)}" alt="${esc(sp)}" loading="lazy" /></div>`
+        : `<div class="species-icon-wrap" aria-hidden="true">${SPECIES_SVG[sp] || ICONS.paw}</div>`;
+      return `
+      <button type="button" class="species-chip${meta?.photo ? ' has-photo' : ''}" data-pick-species="${esc(sp)}">
+        ${mediaHtml}
+        <div class="species-body">
+          <div class="species-label">${esc(sp)}</div>
+          <div class="species-sub">${esc(meta?.sub || 'Consultation')}</div>
+        </div>
       </button>
-    `).join('');
+    `;
+    }).join('');
 
     $$('[data-pick-species]').forEach(btn => {
       btn.addEventListener('click', () => {
