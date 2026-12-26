@@ -541,21 +541,9 @@
           </div>
 
           <div class="form-group">
-            <label for="req-species">Espèce animale *</label>
-            <div id="req-species-picker" class="form-species-grid" role="radiogroup" aria-label="Choisir une espèce animale"></div>
-            <select id="req-species" name="species" class="form-control form-species-select" required>
-              <option value="">Ou choisir une autre espèce…</option>
-              <option value="Bovins">Bovins (vaches, taureaux, veaux)</option>
-              <option value="Ovins">Ovins (moutons, brebis, agneaux)</option>
-              <option value="Caprins">Caprins (chèvres, boucs)</option>
-              <option value="Volailles">Volailles (poulets, pondeuses, dindes)</option>
-              <option value="Chiens">Chiens</option>
-              <option value="Chats">Chats</option>
-              <option value="Équins">Équins (chevaux, ânes)</option>
-              <option value="Porcins">Porcins</option>
-              <option value="Lapins">Lapins</option>
-              <option value="Autre">Autre espèce</option>
-            </select>
+            <label id="req-species-label">Espèce animale *</label>
+            <div id="req-species-picker" class="form-species-grid" role="radiogroup" aria-labelledby="req-species-label"></div>
+            <input type="hidden" id="req-species" name="species" value="" />
           </div>
 
           <div class="form-row-2">

@@ -428,11 +428,6 @@
         selectFormSpecies(btn.dataset.formSpecies);
       });
     });
-    const sel = $('#req-species');
-    if (sel && !sel.dataset.pickerBound) {
-      sel.dataset.pickerBound = '1';
-      sel.addEventListener('change', () => selectFormSpecies(sel.value));
-    }
   }
 
   function openRequestModal(service) {
@@ -516,6 +511,11 @@
     e.preventDefault();
     if (!state.selectedService) return;
     setAlert($('#flow-alert'), '');
+    if (!($('#req-species')?.value || '').trim()) {
+      setAlert($('#flow-alert'), 'Veuillez sélectionner votre espèce animale en cliquant sur une image.', 'error');
+      $('#req-species-picker')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     const btn = $('#req-submit-btn');
     const origText = btn.textContent;
     btn.disabled = true;

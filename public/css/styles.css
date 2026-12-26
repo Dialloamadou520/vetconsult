@@ -1826,10 +1826,6 @@ section[id] {
   color: var(--emerald-700);
 }
 
-.form-species-select {
-  font-size: 0.86rem;
-}
-
 /* ==================== PRESTATIONS & TARIFS ==================== */
 .services-grid {
   display: grid;
